@@ -1,7 +1,7 @@
 plugins:
   - jekyll-feed
-title: Timeless Prototype's Blog
-description: Thoughts, stories and ideas.
+title: "Timeless Prototype's Blog"
+description: "Thoughts, stories and ideas."
 author:
   picture: /images/timelessplogo.png
   twitter: TimelessP
@@ -19,9 +19,4 @@ feed:
         - news
         - updates
   excerpt_only: false
-  tags:
-    except:
-      - tag-to-exclude
-      - another-tag
-    path: "/feed/by_tag/<TAG>.xml"
 
