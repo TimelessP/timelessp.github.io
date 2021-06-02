@@ -1,0 +1,28 @@
+plugins:
+  - jekyll-feed
+title: Timeless Prototype's Blog
+description: Thoughts, stories and ideas.
+author:
+  picture: /images/timelessplogo.png
+  twitter: TimelessP
+url: https://timelessp.github.io/
+# https://github.com/jekyll/jekyll-feed
+feed:
+  path: feed.xml
+  categories:
+    - news
+    - updates
+  posts_limit: 20
+  collections:
+    changes:
+      path: "/changes.xml"
+      categories:
+        - news
+        - updates
+  excerpt_only: false
+  tags:
+    except:
+      - tag-to-exclude
+      - another-tag
+    path: "/feed/by_tag/<TAG>.xml"
+
