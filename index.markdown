@@ -1,4 +1,5 @@
 {% feed_meta %}
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
 
 # Timeless Prototype's Blog
 
