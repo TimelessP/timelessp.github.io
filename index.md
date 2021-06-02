@@ -1,3 +1,3 @@
 # Timeless Prototype's Blog
 
-Coming soon.
+[RSS](feed.xml)
