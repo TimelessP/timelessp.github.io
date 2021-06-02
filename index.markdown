@@ -7,4 +7,3 @@
 <a class="btn btn-rss" href="/feed.xml" target="_blank">RSS</a>
 
 Coming soon.
-
