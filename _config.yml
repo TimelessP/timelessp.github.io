@@ -20,5 +20,8 @@ feed:
         - updates
   excerpt_only: false
 
+encoding: UTF-8
+markdown: kramdown
+
 
 theme: jekyll-theme-time-machine
