@@ -6,7 +6,6 @@ author:
   picture: /images/timelessplogo.png
   twitter: TimelessP
 url: https://timelessp.github.io/
-# https://github.com/jekyll/jekyll-feed
 feed:
   path: feed.xml
   categories:
