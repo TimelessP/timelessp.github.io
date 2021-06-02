@@ -1,3 +1,4 @@
 # Timeless Prototype's Blog
 
-[RSS](feed.xml)
+[feed](feed.xml)
+
