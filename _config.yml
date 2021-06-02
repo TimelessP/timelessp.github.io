@@ -20,3 +20,5 @@ feed:
         - updates
   excerpt_only: false
 
+
+theme: jekyll-theme-time-machine
