@@ -25,3 +25,5 @@ feed:
       - another-tag
     path: "/feed/by_tag/<TAG>.xml"
 
+
+theme: jekyll-theme-time-machine
