@@ -1,13 +1,19 @@
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
 title: "Timeless Prototype's Blog"
+email: ""
 description: "Thoughts, stories and ideas."
 author:
   picture: /images/timelessplogo.png
   twitter: TimelessP
-url: https://timelessp.github.io/
+url: https://timelessp.github.io
+twitter_username: TimelessP
+github_username: TimelessP
+permalink: :title
+repository: "TimelessP/timelessp.github.io"
 feed:
-  path: feed.xml
+  path: "/feed.xml"
   categories:
     - news
     - updates
@@ -22,3 +28,6 @@ feed:
 encoding: UTF-8
 markdown: kramdown
 theme: jekyll-theme-time-machine
+header_pages:
+  index.markdown
+
