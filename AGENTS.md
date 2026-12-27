@@ -47,6 +47,8 @@ can't guess from the code.
 - The mark (§4) is one mesh whose height, thickness and view are numbers in the shader. A step only sets where they should
   go. The flat mark at the end is the owner's own drawing and has to land exactly on the 3D strands. If it doesn't, the
   geometry is wrong, not the drawing.
+- GitHub lets browsers keep each file for ten minutes. A new page with an old stylesheet once put the title right across the logo. So
+  the build puts `site.css` into the pages, and adds a fingerprint of all scripts to the address of each. Keep it that way.
 - `404.html` is also shown for apps under this address that have none of their own. So its links start at the root, and it needs no other file.
 - **This feed is the current one.** Timeless Prototype's WordPress blog is no longer updated (since December 2026). It is
   linked in the footer as an archive, and news never sends people there.
