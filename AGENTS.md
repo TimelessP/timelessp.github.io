@@ -33,6 +33,8 @@ can't guess from the code.
   go. The flat mark at the end is the owner's own drawing and has to land exactly on the 3D strands. If it doesn't, the
   geometry is wrong, not the drawing.
 - `404.html` is also shown for apps under this address that have none of their own. So its links start at the root, and it needs no other file.
+- **This feed is the current one.** Timeless Prototype's WordPress blog is no longer updated (since December 2026). It is
+  linked in the footer as an archive, and news never sends people there.
 - **News:** add an entry on top of `feed/entries.json`, with the true time in UTC. Its `id` is for ever. To correct one, add
   `"updated"` with the time of the correction. The build checks dates, ids and pictures. Only write about what is already live.
 - `robots.txt` counts for every app under this address, so never forbid anything there without asking.
