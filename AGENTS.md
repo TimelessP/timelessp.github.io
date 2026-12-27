@@ -7,6 +7,9 @@ can't guess from the code.
 
 - **No service worker.** This page sits at the root of `timelessp.github.io`. A worker here would also answer for `/idlegames/`,
   `/klomper/`, `/soccer/` and every other app at this address. The build refuses one.
+- **Never widen the scope in `manifest.webmanifest`.** It is `/index.html`, and that is on purpose: with `/` this page, installed as an app, would
+  also cover Idle Games and all its neighbours. The manifest is there for the name: without it, browsers called the app "Idle Games" when it was
+  installed from that place. The build checks it.
 - **Don't touch storage that isn't ours.** All those apps share one localStorage, IndexedDB and Cache Storage. This page
   uses keys that start with `home/`, and nothing else.
 - **Nothing from another site:** no CDN, no fonts, no counting of visitors. The page says so to its readers.
