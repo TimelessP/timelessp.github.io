@@ -1,0 +1,6 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { RISE } from '../assets/js/rise.js';
+const near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-9, `${m}: ${a} is not ${b}`);
+test('the infinity is over and under by turns, exactly h high and level at each crossing', () => { assert.equal(RISE.at.length, 6); RISE.at.forEach((s, i) => { const [z, dz] = RISE.infinity(s); near(z, i % 2 ? -1 : 1, `crossing ${i + 1}`); near(dz, 0, 'slope'); }); });
+test('the circle is exactly h high at its four crossings, over and under by turns', () => RISE.on.forEach((a, i) => near(RISE.circle(a)[0], i % 2 ? -1 : 1, `crossing ${i + 1}`)));
+test('where they meet, one is over and the other under', () => { /* right loop upper and lower, left loop upper and lower */ const [up, low, left, leftLow] = [1, 2, 4, 5].map((i) => RISE.infinity(RISE.at[i])[0]), [a, b, c, e] = RISE.on.map((x) => RISE.circle(x)[0]); near(up, -a, 'right, upper'); near(left, -b, 'left, upper'); near(leftLow, -c, 'left, lower'); near(low, -e, 'right, lower'); });
+test('the crossings lie where the paper has them', () => [1, 2.424, 6.288, 7.712, 9.136, 13.001].forEach((s, i) => assert.ok(Math.abs(RISE.at[i] - s) < 6e-4, `${RISE.at[i]}`)));

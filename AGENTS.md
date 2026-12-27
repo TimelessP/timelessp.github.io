@@ -51,6 +51,8 @@ can't guess from the code.
   `npm test` can run it. `klomper-worker.js` answers one request at a time, and the page only asks while the drawing or the
   text about it can be seen, and only while the Klomper is the place you are at. So it rests when nobody looks, and nothing piles up on a slow device.
 - With reduced motion everything stands still until somebody presses play. One button in the bar stops and starts all that moves.
+- The heights of the mark's strands come from `rise.js`, the two formulas of the owner's paper. The strands and the two waves in step four are both drawn
+  from it, and `npm test` checks it at every crossing.
 - The mark in six steps (`weave.js`) is one mesh whose height, thickness and view are numbers in the shader. A step only sets where they should
   go. The flat mark at the end is the owner's own drawing and has to land exactly on the 3D strands. If it doesn't, the
   geometry is wrong, not the drawing.
