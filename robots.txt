@@ -1,0 +1,5 @@
+# For every app under this address
+User-agent: *
+Allow: /
+
+Sitemap: https://timelessp.github.io/sitemap.xml

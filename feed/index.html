@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feed - Timeless Prototype</title>
+  <meta name="description" content="Everything new from Timeless Prototype, for your feed reader or to read right here.">
+  <meta name="theme-color" content="#f3f8fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1530" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://timelessp.github.io/feed/">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <link rel="alternate" type="application/atom+xml" title="Timeless Prototype" href="../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Timeless Prototype (JSON)" href="../feed.json">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Timeless Prototype"><meta property="og:url" content="https://timelessp.github.io/feed/"><meta property="og:title" content="Feed - Timeless Prototype"><meta property="og:description" content="Everything new from Timeless Prototype, for your feed reader or to read right here."><meta property="og:image" content="https://timelessp.github.io/assets/img/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="A balloon carries a deck with a wizard on it, and walks over a meadow on cans of water"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@TimelessP"><meta name="fediverse:creator" content="@timelessp@infosec.exchange">
+  <!-- the list below is written by scripts/feed.mjs from feed/entries.json -->
+  <script>try { const t = localStorage.getItem('home/theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+@font-face { font-family: 'Bricolage'; src: url('../assets/fonts/bricolage-grotesque-latin-standard-normal.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root { color-scheme: light dark; --page: light-dark(#f3f8fc, #0b1530); --ink: light-dark(#10244f, #e9f0ff); --soft: light-dark(#44557c, #a9b9dd); --delft: light-dark(#1f449c, #9dbcf5); --line: light-dark(#b9cce4, #2b3f70); --card: light-dark(#ffffff, #13224a); } :root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.125rem/1.6 'Atkinson', system-ui, sans-serif; } main { width: min(100% - 2.5rem, 52rem); margin-inline: auto; padding-block: 1rem 5rem; } ::selection { background: #f0ae1c; color: #10244f; } :focus-visible { outline: 3px solid #f0ae1c; outline-offset: 3px; border-radius: 4px; }
+h1, h2 { font-family: 'Bricolage', system-ui, sans-serif; margin: 0; letter-spacing: -.01em; line-height: 1.1; text-wrap: balance; } h1 { font-size: clamp(3rem, 10vw, 5.4rem); font-weight: 800; font-stretch: 80%; line-height: .95; margin: 1.5rem 0 1rem; } h2 { font-size: 1.6rem; font-weight: 700; } p { margin: .5rem 0 0; text-wrap: pretty; } a { color: var(--delft); text-underline-offset: .2em; } .home { display: inline-flex; align-items: center; gap: .8rem; min-height: 48px; font-weight: 600; text-decoration: none; color: var(--ink); } .home svg { width: 60px; height: 40px; fill: currentColor; }
+.get { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem; margin: 1.8rem 0 3.5rem; } .get p:first-child { margin: 0; } .copy { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .8rem; } .copy input { flex: 1 1 15rem; min-width: 0; min-height: 48px; padding: 0 .7rem; border-radius: 10px; border: 2px solid var(--line); background: var(--page); color: var(--ink); font: 600 clamp(.94rem, 4.1vw, 1.05rem) 'Atkinson', system-ui, sans-serif; } .copy button { min-height: 48px; min-width: 9.5rem; padding: 0 1.3rem; border: 0; border-radius: 999px; background: #f0ae1c; color: #10244f; font: 600 1.06rem 'Atkinson', system-ui, sans-serif; cursor: pointer; } .get .kinds a { display: inline-flex; min-height: 48px; align-items: center; margin-right: 1.4rem; }
+article { display: grid; gap: .9rem 1.6rem; padding-block: 1.7rem; border-top: 2px solid var(--line); } article img { width: 100%; aspect-ratio: 2; object-fit: cover; border-radius: 10px; display: block; } time { color: var(--soft); } article h2 a { color: inherit; text-decoration: none; } @media (min-width: 640px) { article { grid-template-columns: 15rem 1fr; } } @media (hover: hover) { article h2 a:hover { text-decoration: underline; } .copy button:hover { background: #ffc94d; } }
+</style>
+</head>
+<body><main>
+  <a class="home" href="/"><svg viewBox="-2.8 -1.8 5.6 3.6" aria-hidden="true"><path d="WOVEN"/></svg>Timeless Prototype</a>
+  <h1>What is new</h1>
+  <p>Games, tools, novels and machines, as they come out.</p>
+  <div class="get"><p>Give this address to your feed reader, and the news comes to you. It takes no account and no email address.</p>
+    <div class="copy"><input id="address" readonly value="https://timelessp.github.io/feed.xml" aria-label="Address of the feed"><button id="copy" type="button">Copy address</button></div>
+    <p class="kinds"><a href="../feed.xml">Atom feed</a><a href="../feed.json">JSON feed</a></p>
+    <p>No reader yet? <a href="/idlegames/feedcycle.html">Feed Cycle</a> is one, and it runs in your browser.</p></div>
+<!--ENTRIES-->
+</main>
+<script>const a = document.getElementById('address'), b = document.getElementById('copy'); let t; a.addEventListener('focus', () => a.select()); b.addEventListener('click', async () => { let done = true; try { await navigator.clipboard.writeText(a.value); } catch { a.focus(); a.select(); done = false; } b.textContent = done ? 'Copied' : 'Press copy now'; clearTimeout(t); t = setTimeout(() => { b.textContent = 'Copy address'; }, 2500); });</script>
+</body></html>

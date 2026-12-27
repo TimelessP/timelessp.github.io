@@ -1,0 +1,24 @@
+{
+  "name": "timelessp.github.io",
+  "version": "1.0.0",
+  "description": "The front page of Timeless Prototype: a walking balloon, Idle Games, the Ecliptix novels and other work.",
+  "author": "Timeless Prototype",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "clean": "node scripts/build.mjs --clean",
+    "physics": "node scripts/take-physics.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "links": "node scripts/links.mjs",
+    "serve": "npm run build && npx http-server dist -p 4176"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1"
+  },
+  "devDependencies": { "http-server": "^14.1.1" },
+  "overrides": { "follow-redirects": "^1.16.2", "qs": "^6.16.1" }
+}
