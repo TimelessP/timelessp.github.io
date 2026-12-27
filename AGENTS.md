@@ -55,8 +55,10 @@ can't guess from the code.
 - `robots.txt` counts for every app under this address, so never forbid anything there without asking.
 - The colours and letters of `feed/index.html` are a short copy of those in `assets/css/site.css`. Change both.
 - Adding a game: a 2:1 picture in `assets/img/games/` (they come from the thumbnails of Idle Games), and a link in §2.
+- The sky has a least height, never a fixed one, and its words start below the bar. With a fixed height they once slid under
+  the logo in every laptop window lower than 850 pixels.
 
 ## Before you say it's done
 
 `npm run build`, `npm test`, `npm run links`. Then look at the page in a browser at 320, 390, 884 and 1440 pixels wide and lying
-down at 844 x 390, in light and dark, go to all five places, with and without their structure, and move every control.
+down at 844 x 390, and in low windows such as 1366 x 640, in light and dark, go to all five places, with and without their structure, and move every control.
