@@ -2,12 +2,12 @@
 
 The front page of Timeless Prototype, at <https://timelessp.github.io/>.
 
-![Five things in a meadow: a wizard's tower, a balloon that walks, three novels with a black cube, a wristwatch as tall as a house, and the woven infinity cut from steel](assets/img/social-preview.png)
+![A meadow under the words Timeless Prototype, cut by a golden line. Left of it stand a wizard's tower, a balloon that walks and three novels. Right of it, on blue paper, a wristwatch and the woven infinity show how they are made](assets/img/social-preview.png)
 
-- **A meadow with five places,** one at a time: the tower of A Wizard's Home, the Klomper, the Ecliptix novels, a Watchy with
-  Liminal on it, and the woven infinity. One switch shows how each of them is put together.
+- **One meadow, and one line through it.** The tower of A Wizard's Home, the Klomper, the Ecliptix novels, a Watchy with Liminal on it, and
+  the woven infinity stand in it. Left of the line they are as they were imagined. Right of it, on blue paper, they are as they are made.
 - **The Klomper really walks.** The page runs the physics of [the Klomper](https://github.com/TimelessP/klomper) in a worker and
-  draws what comes out. [/walk/](https://timelessp.github.io/walk/) tells how it does that, with its loads and its limits.
+  draws what comes out, with its loads and its limits.
 - **The woven infinity, built in six steps,** from two loops to the finished mark, in 3D you can turn.
 - Idle Games, the three Ecliptix novels, Liminal for the Watchy, and more from the workbench.
 

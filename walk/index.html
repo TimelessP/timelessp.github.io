@@ -1,15 +1,5 @@
 <!DOCTYPE html>
-<!--
-  Can a balloon walk?  How the Klomper does it, live. What it shares with the front page is in assets/css/site.css and assets/js/.
-
-  SECTION INDEX
-  §1  HTML           the machine and its sliders, the loads, the chart, the tests
-  §2  WALK           the drawing, and when it runs
-  §3  LOADS          where the weight goes
-  §4  CHART          forty-second walks, by swings in one turn
-
-  Every number was measured; they come from docs/PHYSICS.md in the Klomper's repo.
--->
+<!-- This was a page of its own. It lives in the Klomper's place on the front page now, and this address still leads there. -->
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
@@ -17,7 +7,7 @@
   <title>Can a balloon walk?</title>
   <meta name="description" content="How the Klomper walks: a balloon on eight cans of water, its loads, its hurry, and the tests it had to pass.">
   <meta name="theme-color" content="#dcebf7">
-  <link rel="canonical" href="https://timelessp.github.io/walk/">
+  <link rel="canonical" href="https://timelessp.github.io/">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
   <link rel="alternate" type="application/atom+xml" title="Timeless Prototype" href="/feed.xml">
@@ -37,106 +27,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@TimelessP">
   <meta name="fediverse:creator" content="@timelessp@infosec.exchange">
-  <script>try { const t = localStorage.getItem('home/theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
-  <link rel="stylesheet" href="../assets/css/site.css">
-<style>
-/* sections */
-.about { padding-block: clamp(3rem, 8vw, 6rem); display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
-.earth h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); } .loads { width: 100%; display: grid; gap: .15rem; } .loads div { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding-bottom: .55rem; } .loads b { font-variant-numeric: tabular-nums; } .loads .bar { grid-column: 1 / -1; display: block; height: 14px; position: relative; background: linear-gradient(var(--earth-line), var(--earth-line)) var(--zero) 0 / 2px 100% no-repeat; } .loads i { position: absolute; top: 0; bottom: 0; background: var(--pale); border-radius: 2px; } .loads i.up { background: var(--on-earth); } .loads i.down { background: var(--marigold); }
-.note { color: var(--on-earth-soft); font-size: 1rem; } #chart { width: 100%; display: block; overflow: visible; font: 400 15px 'Atkinson', system-ui, sans-serif; } #chart text { fill: var(--on-earth-soft); } #chart .strong { fill: var(--on-earth); font-weight: 700; } .tip { min-height: 3.2em; }
-table { border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { padding: .3rem .7rem .3rem 0; text-align: right; } th:first-child { text-align: left; } summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; } .scroll { overflow-x: auto; }
-.tests { display: grid; gap: 1.6rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); padding: 0; margin: .6rem 0 0; list-style: none; width: 100%; } .tests h3 { margin-bottom: .4rem; }
-.about .slide { width: 100%; }
-</style>
+  <meta http-equiv="refresh" content="0; url=/#klomper">
+  <style>body { font: 1.125rem/1.6 system-ui, sans-serif; margin: 3rem; background: #dcebf7; color: #10244f; } a { color: inherit; }</style>
 </head>
-<body>
-<header class="top"><nav class="wrap" aria-label="This page">
-  <a class="mark" href="/" aria-label="Timeless Prototype, the front page"><svg viewBox="-2.8 -1.8 5.6 3.6" aria-hidden="true"><use href="#woven"/></svg></a>
-  <a href="/">Front page</a><a href="/klomper/">Drive it</a>
-  <button class="icon" id="theme" type="button"></button>
-</nav></header>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="woven" d="M0.54 -0.894A1.25 1.25 0 0 0 0.53 -0.884L-0.884 0.53A0.75 0.75 0 0 1 -0.894 0.54A1.044 1.044 0 0 0 -0.54 0.894A1.25 1.25 0 0 0 -0.53 0.884L0.884 -0.53A0.75 0.75 0 0 1 0.894 -0.54A1.044 1.044 0 0 0 0.54 -0.894ZM1.28 -1.243A1.25 1.25 0 1 1 0.53 0.884L0.085 0.438L0.438 0.085L0.884 0.53A0.75 0.75 0 1 0 1.634 -0.717A1.784 1.784 0 0 0 1.28 -1.243ZM-1.28 1.243A1.25 1.25 0 1 1 -0.53 -0.884L-0.085 -0.438L-0.438 -0.085L-0.884 -0.53A0.75 0.75 0 1 0 -1.634 0.717A1.784 1.784 0 0 0 -1.28 1.243ZM1.546 0.616A1.664 1.664 0 0 0 -1.023 -1.313A1.37 1.37 0 0 1 -0.523 -1.04A1.164 1.164 0 0 1 1.046 0.511A0.63 0.63 0 0 0 1.546 0.616ZM-1.546 -0.616A1.664 1.664 0 0 0 1.023 1.313A1.37 1.37 0 0 1 0.523 1.04A1.164 1.164 0 0 1 -1.046 -0.511A0.63 0.63 0 0 0 -1.546 -0.616Z"/></svg>
-<main id="top">
-  <!-- §1 HTML -->
-  <div class="hero" id="hero">
-    <div class="wrap say">
-      <h1>Can a balloon walk?</h1>
-      <p class="bio">The Klomper, by real physics</p>
-      <p class="lead">What you see here isn't an animation. Helium lifts it, cans of water stand on the grass, and it has to find its own way forwards.</p>
-    </div>
-    <canvas id="side" role="img" aria-label="A drawing of the Klomper from the side: a balloon carries a deck with a wizard on it, and cans of water hang on ropes from the wheels along its rail. It walks over a meadow."></canvas>
-  </div>
-
-  <section class="earth" id="klomper" aria-labelledby="k-title">
-    <div class="wrap panel">
-      <div><div class="row"><button class="icon" id="play" type="button"></button><p class="now" id="now">Setting it down on the grass</p></div>
-      <label class="check"><input type="checkbox" id="forces"><span>Show the forces</span></label></div>
-      <label class="slide" data-dial="pace"><span>Pace</span><output></output><input type="range" min="4" max="14" step="1" value="8"></label><label class="slide" data-dial="helium"><span>Helium</span><output></output><input type="range" min="80" max="120" step="5" value="100"></label><label class="slide" data-dial="rope"><span>Ropes</span><output></output><input type="range" min="2.5" max="6" step="0.1" value="4.3"></label>
-    </div>
-    <div class="wrap about">
-      <div class="two">
-        <div class="stack"><h2 id="k-title">A wheel that lost its rim</h2><p>The Klomper is an idea by Timeless Prototype. A balloon carries a deck. Eight wheels stand along its rails, and from the rim of each hangs a rope with a can of water. Those are the feet.</p></div>
-        <div class="stack"><p class="rule">Nothing moves unless something pushes it, and whatever pushes is pushed back just as hard.</p><p>That was the one rule of the simulation. Under it, the answer turned out to be yes. A can on the grass holds the end of its rope while the rim above rolls on, so every rope works like a spoke. The Klomper is a wheel that has lost its rim.</p>
-          <div class="acts"><a class="btn go" href="/klomper/">Drive it in 3D</a><a class="btn" href="https://github.com/TimelessP/klomper/blob/main/docs/PHYSICS.md">Read the physics</a></div></div>
-      </div>
-      <div class="two">
-        <div class="stack"><h2>Follow the load</h2><p>Helium lifts, and everything else takes its share. What is left over helps to carry the feet, and the rest of their weight stands on the meadow. For the whole machine with a wizard aboard, that is about as much as one person.</p><p>It has to be just about that much. With too little helium the feet drag. With too much, nothing presses on the grass, and friction needs something to press.</p><p class="note">These are live. Give it more helium or less, and watch the last two bars.</p><label class="slide" data-dial="helium"><span>Helium</span><output></output><input type="range" min="80" max="120" step="5" value="100"></label></div>
-        <div class="loads" id="loads"></div>
-      </div>
-      <div class="two flip">
-        <div class="stack"><h2>Hurry it, and it walks backwards</h2><p>Each dot is a walk of forty seconds, with another rope or another pace. Neither of the two decides the direction. What does is how often a foot could swing there and back while its wheel turns once.</p><p>Below 1.3 swings it goes backwards, above 1.4 forwards, for every rope we tried. A foot is a pendulum, and it won't be hurried.</p><p class="note">The ring is the machine above, with the wizard steering. Try a pace of 12, then shorten the ropes to 2.5 m. Close to the limit it can't always make up its mind.</p><label class="slide" data-dial="pace"><span>Pace</span><output></output><input type="range" min="4" max="14" step="1" value="8"></label><label class="slide" data-dial="rope"><span>Ropes</span><output></output><input type="range" min="2.5" max="6" step="0.1" value="4.3"></label></div>
-        <div style="width:100%"><svg id="chart" viewBox="0 0 640 430" role="img" aria-label="Speed against swings in one wheel turn, for twenty walks. All walks below 1.3 swings go backwards, all above 1.4 go forwards."></svg><p class="tip note" id="tip"></p><details><summary>The same walks as a table</summary><div class="scroll" id="table"></div></details></div>
-      </div>
-      <div class="stack"><h2>Is it honest?</h2><p>Nobody knows how a walking balloon ought to behave, so we tested its parts on questions that do have answers.</p>
-        <ul class="tests"><li><h3>A foot on its rope</h3><p>Swings there and back in 4.35 seconds. The formula says 4.30.</p></li><li><h3>A can thrown along the grass</h3><p>Slides 0.74 metres. The formula says 0.76.</p></li><li><h3>Everybody cranking and jumping in empty space</h3><p>The machine goes nowhere. Its momentum stays at zero.</p></li><li><h3>What it leaves out</h3><p>In here the ropes can't tangle. Real ones would, and that may be the hardest part of building one.</p></li></ul></div>
-    </div>
-  </section>
-</main>
-
-<footer><div class="wrap">
-  <div class="two">
-    <div class="stack"><svg class="mark" viewBox="-2.8 -1.8 5.6 3.6" role="img" aria-label="The woven infinity"><use href="#woven"/></svg><p>An infinity and a circle, over and under by turns. <a href="/#mark">See how it is built</a></p></div>
-    <ul><li><a href="/feed/">News and feed</a></li><li><a href="https://github.com/TimelessP">TimelessP on GitHub</a></li><li><a href="https://infosec.exchange/@timelessp" rel="me">@timelessp on Mastodon</a></li><li><a href="https://x.com/TimelessP">@TimelessP on X</a></li><li><a href="https://timelessprototype.wordpress.com/">Timeless Journeys, the old blog (no longer updated)</a></li><li><a href="https://buymeacoffee.com/timelessp">Buy Timeless Prototype a coffee</a></li></ul>
-  </div>
-  <p class="end">Made by Claude Opus 5.6 and Timeless Prototype. <a href="https://github.com/TimelessP/timelessp.github.io">The code of this page</a> is free to use under the MIT licence. Nothing here follows you around.</p>
-</div></footer>
-
-<script type="module">
-import { $, clamp, SVG, el, THEME, fit } from '../assets/js/site.js';
-import { meadow, klomper, bumps } from '../assets/js/klomper-draw.js';
-import { RUN, MINUS } from '../assets/js/klomper-run.js';
-
-// =============================================================================
-// §2 WALK  -  the machine on the page's own ground
-// =============================================================================
-const WALK = { cv: $('side'), forces: false, seen: new Set(),
-  boot() { new ResizeObserver(() => { this.size = fit(this.cv); this.draw(); }).observe(this.cv); $('forces').addEventListener('change', (e) => { this.forces = e.target.checked; this.draw(); }); const eye = new IntersectionObserver((l) => { for (const e of l) this.seen[e.isIntersecting ? 'add' : 'delete'](e.target); RUN.wake(); }); for (const e of [$('hero'), $('klomper')]) eye.observe(e);
-    RUN.boot(() => this.seen.size > 0, (F) => { this.draw(); LOADS.show(F.kg); CHART.here(F); }); RUN.start(); },
-  draw() { if (!this.size?.W) return; const { W, H, d } = this.size, F = RUN.F, g = this.cv.getContext('2d'), wide = !!getComputedStyle(this.cv).getPropertyValue('--wide'), v = { W, H, k: Math.min((H - 46 - (wide ? 56 : 8)) / 16.4, W / (wide ? 22 : 13)), X0: W * (wide ? .7 : .5), Y0: H - 46, C: THEME.ink, dark: THEME.dark(), forces: this.forces }, D = F ? F.dist : 0; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); meadow(g, { ...v, D, land: bumps(F), pegs: { at: D, alpha: 1 } }); if (F) klomper(g, F, v); } };
-
-// =============================================================================
-// §3 LOADS  -  each bar starts where the one above it stops
-// =============================================================================
-const LOADS = { from: -180, to: 460, rows: [['lift', 'The helium lifts'], ['skin', 'The balloon’s skin'], ['deck', 'The deck and its wheels'], ['pilot', 'The wizard'], ['ropes', 'The ropes'], ['air', 'The feet, held up by what is left'], ['ground', 'The feet, standing on the meadow']], bars: {},
-  boot() { const box = $('loads'); box.style.setProperty('--zero', `${(0 - this.from) / (this.to - this.from) * 100}%`); for (const [k, name] of this.rows) { const d = el('div'), b = el('b', '', '\u2013'), bar = el('span', 'bar'), i = el('i', k === 'lift' ? 'up' : k === 'ground' ? 'down' : ''); bar.append(i); d.append(el('span', '', name), b, bar); box.append(d); this.bars[k] = [b, i]; } },
-  show(K) { const t = performance.now(); if (t - (this.t || -1e9) < 180) return; this.t = t; let at = K.lift; const put = (k, a, b, v) => { const [n, i] = this.bars[k], P = (x) => (clamp(x, this.from, this.to) - this.from) / (this.to - this.from) * 100; n.textContent = `${Math.round(v)} kg`; i.style.left = `${P(a)}%`; i.style.width = `${P(b) - P(a)}%`; }; put('lift', 0, at, at); for (const k of ['skin', 'deck', 'pilot', 'ropes']) { put(k, at - K[k], at, K[k]); at -= K[k]; } const air = clamp(at, 0, K.feet); put('air', 0, air, air); put('ground', -(K.feet - air), 0, K.feet - air); } };
-
-// =============================================================================
-// §4 CHART  -  numbers from docs/PHYSICS.md of the Klomper: 40 seconds each, helium 100%, speeds in m/s
-// =============================================================================
-const CHART = { paces: [6, 8, 10, 12, 14], walks: { 2.5: [.14, .28, .49, .59, -.16], 3.5: [.06, .34, .54, -.13, -.71], 4.3: [.15, .38, .33, -.41, -.61], 6: [.22, .31, -.34, -.46, -.61] }, dots: [],
-  swing: (rope) => 2 * Math.PI * Math.sqrt((rope + .302) / 9.81), W: 640, X: (v) => 52 + (v - .8) / 2.3 * (CHART.W - 70), Y: (v) => 200 - v / .8 * 175,
-  boot() { const s = $('chart'), { X, Y } = this, w = s.getBoundingClientRect().width < 520 ? 360 : 640; if (w === this.W && this.ring) return; this.W = w; this.dots = []; s.replaceChildren(); s.setAttribute('viewBox', `0 0 ${w} 430`);      // narrow screens get a narrower drawing, so its letters stay readable
-    s.append(SVG('rect', { x: X(1.28), y: Y(.8), width: X(1.39) - X(1.28), height: Y(-.8) - Y(.8), fill: 'var(--earth-line)', opacity: .55 }));
-    for (const v of [-.6, -.3, 0, .3, .6]) { s.append(SVG('line', { x1: X(.8), x2: X(3.1), y1: Y(v), y2: Y(v), stroke: 'var(--earth-line)', 'stroke-width': v ? 1 : 2.5 }), SVG('text', { x: 42, y: Y(v) + 5, 'text-anchor': 'end' }, MINUS(v, 1).replace(/^0\.0$/, '0'))); } for (const v of [1, 1.5, 2, 2.5, 3]) s.append(SVG('text', { x: X(v), y: Y(-.8) + 22, 'text-anchor': 'middle' }, String(v)));
-    s.append(SVG('text', { x: X(3.1), y: Y(.8) + 4, 'text-anchor': 'end', class: 'strong' }, 'forwards, metres a second'), SVG('text', { x: X(3.1), y: Y(-.8) - 8, 'text-anchor': 'end', class: 'strong' }, 'backwards'), SVG('text', { x: X(1.95), y: Y(-.8) + 46, 'text-anchor': 'middle', class: 'strong' }, 'swings of a foot in one turn of the wheel'));
-    for (const rope in this.walks) this.walks[rope].forEach((v, i) => { const pace = this.paces[i], x = 60 / pace / this.swing(+rope), c = SVG('circle', { cx: X(x), cy: Y(v), r: 6.5, fill: 'var(--pale)', stroke: 'var(--earth)', 'stroke-width': 2 }); s.append(c); this.dots.push({ c, x: X(x), y: Y(v), text: `Ropes of ${(+rope).toFixed(1)} m at ${pace} turns a minute: ${Math.abs(v).toFixed(2)} m/s ${v < 0 ? 'backwards' : 'forwards'}, ${x.toFixed(2)} swings in a turn.` }); });
-    this.ring = SVG('circle', { r: 13, fill: 'none', stroke: 'var(--marigold)', 'stroke-width': 4.5, visibility: 'hidden' }); s.append(this.ring); const rest = 'Point at a dot, or tap one, to see which walk it was.'; $('tip').textContent = rest;
-    const pick = (e) => { const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * CHART.W, y = (e.clientY - r.top) / r.height * 430; let b = null, d = 40; for (const p of this.dots) { const q = Math.hypot(p.x - x, p.y - y); if (q < d) { d = q; b = p; } } for (const p of this.dots) { p.c.setAttribute('r', p === b ? 9.5 : 6.5); p.c.setAttribute('fill', p === b ? 'var(--on-earth)' : 'var(--pale)'); } $('tip').textContent = b ? b.text : rest; }; s.onpointermove = s.onclick = pick;
-    const t = el('table'), h = el('tr'); h.append(el('th', '', 'Ropes'), ...this.paces.map((p) => el('th', '', `${p} turns`))); t.append(h); for (const rope of Object.keys(this.walks).sort((a, b) => a - b)) { const r = el('tr'); r.append(el('th', '', `${(+rope).toFixed(1)} m`), ...this.walks[rope].map((v) => el('td', '', MINUS(v, 2)))); t.append(r); } $('table').replaceChildren(t); },
-  here(F) { if (F.speed === null) return; const x = clamp(F.swings, .8, 3.1); this.at = this.at ? [this.at[0] + (x - this.at[0]) * .12, this.at[1] + (clamp(F.speed, -.8, .8) - this.at[1]) * .12] : [x, F.speed]; this.ring.setAttribute('cx', this.X(this.at[0])); this.ring.setAttribute('cy', this.Y(this.at[1])); this.ring.setAttribute('visibility', 'visible'); } };
-
-LOADS.boot(); CHART.boot(); new ResizeObserver(() => CHART.boot()).observe($('chart')); THEME.boot(() => WALK.draw()); WALK.boot(); document.fonts.load('800 20px Bricolage', 'KLOMPER').then(() => WALK.draw(), () => {});
-</script>
-</body>
+<body><p>Can a balloon walk? <a href="/#klomper">It can, and here is how.</a></p></body>
 </html>

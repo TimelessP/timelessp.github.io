@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <!--
-  Timeless Prototype's front page. What it shares with /walk/ is in assets/css/site.css and assets/js/.
+  Timeless Prototype's front page: one meadow, five places in it, and one line that you pull across. Left of the line things are as
+  they were imagined, right of it as they are made.
 
   SECTION INDEX
-  §1  CSS            what only this page has
-  §2  HTML           the meadow and its five places, news, Idle Games, Ecliptix, Liminal, more work, the mark, footer
-  §3  MEADOW         one place at a time: going from one to the next, and what can be done there
-  §4  WEAVE          how the woven infinity is built, in six steps
+  §1  STAGE          the bar, the names, the meadow, the line, and what your hands can do at each place
+  §2  HOME           news, and more work
+  §3  GAMES          Idle Games, with A Wizard's Home in the meadow
+  §4  KLOMPER        a balloon that walks: its loads, its hurry, its tests
+  §5  BOOKS          Ecliptix, three novels
+  §6  LIMINAL        a watch, and its faces
+  §7  MARK           the woven infinity, built in six steps
+  §8  SCRIPT         going from place to place, and the hands
 
-  The meadow has one idea: every place shows something imagined, and one switch, the same for all, shows how it is put together.
-  Drawing: assets/js/places.js (tower, books, watch, mark), liminal.js (the watch's faces), klomper-draw.js (the ground and the machine).
+  The look is in assets/css/site.css. Drawing: assets/js/stage.js (the meadow and the line), places.js (tower, books, watch, mark),
+  liminal.js (the watch's faces), klomper-draw.js (the ground and the machine). Physics: klomper-*.js.
 
   Rules worth knowing (more in AGENTS.md):
   · No service worker, ever: one at this address would also answer for /idlegames/, /klomper/ and every other app here.
   · Nothing is loaded from another site. The build checks that.
-  · What the structure shows is true: measured, or taken from the project itself by npm run facts.
+  · What stands on the blue paper is true: measured, or taken from the project itself by npm run facts.
 -->
-<html lang="en-GB" data-place="wizard">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -39,107 +44,65 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Five things in a meadow: a wizard's tower, a balloon that walks, three novels with a black cube, a wristwatch as tall as a house, and the woven infinity cut from steel">
+  <meta property="og:image:alt" content="A meadow under the words Timeless Prototype, cut by a golden line. Left of it stand a wizard's tower, a balloon that walks and three novels. Right of it, on blue paper, a wristwatch and the woven infinity show how they are made">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@TimelessP">
   <meta name="fediverse:creator" content="@timelessp@infosec.exchange">
   <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "WebSite", "name": "Timeless Prototype", "url": "https://timelessp.github.io/", "inLanguage": "en-GB", "description": "Games, tools, novels, and machines that ought not to work.", "image": "https://timelessp.github.io/assets/img/social-preview.png", "author": { "@type": "Person", "name": "Timeless Prototype", "url": "https://timelessp.github.io/", "sameAs": ["https://github.com/TimelessP", "https://infosec.exchange/@timelessp", "https://x.com/TimelessP", "https://timelessprototype.wordpress.com/"] } }</script>
   <script>try { const t = localStorage.getItem('home/theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
-  <script>try { const l = ['wizard', 'klomper', 'books', 'watch', 'mark'], h = sessionStorage.getItem('home/place'), was = l.indexOf(localStorage.getItem('home/place')); document.documentElement.dataset.place = l.includes(h) ? h : l[(was + 1) % l.length]; if (sessionStorage.getItem('home/bones')) document.documentElement.dataset.bones = ''; } catch {}</script>
+  <script>{ const h = location.hash.slice(1); document.documentElement.dataset.at = ['games', 'klomper', 'books', 'liminal', 'mark'].includes(h) ? h : 'home'; }</script>
   <link rel="stylesheet" href="assets/css/site.css">
-<style>
-/* =============================================================================
-   §1 CSS
-   ========================================================================== */
-/* the meadow. All places take the same room, so nothing moves when the next one comes */
-.turns { display: grid; align-items: start; } .turns > * { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; } [data-place="wizard"] .p-wizard, [data-place="klomper"] .p-klomper, [data-place="books"] .p-books, [data-place="watch"] .p-watch, [data-place="mark"] .p-mark { visibility: visible; opacity: 1; transition: opacity .35s; }
-.places { display: flex; gap: .25rem; margin: .9rem 0 .8rem; } .places button { width: 52px; height: 48px; border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; } .places svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .places .solid { fill: currentColor; stroke: none; width: 34px; } .places [aria-selected="true"] { background: var(--ink); color: var(--air-low); }
-.tale { display: grid; gap: .6rem; justify-items: start; align-content: start; } .tale h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; } .tale p { max-width: 27rem; } .tale .acts { margin-top: .3rem; } #side { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } #side.held { cursor: grabbing; } #side.over { cursor: pointer; }
-.what > * { display: grid; } .what p { grid-area: 1 / 1; font: 600 1.45rem/1.25 'Bricolage', system-ui, sans-serif; color: var(--marigold); } .what .bones { color: var(--on-earth); font-size: 1.25rem; } html:not([data-bones]) .bones, [data-bones] .dream { visibility: hidden; }
-.hero .btn:not(.go) { background: var(--air-low); }
-/* on a phone, or whenever there is no room for two columns: the place first, and what it is below, on the earth */
-@media (max-width: 899px), (max-height: 559px) { .hero .say { display: contents; } .hero .say > * { width: min(100% - 2.5rem, 76rem); margin-inline: auto; } .hero h1 { padding-top: 5.2rem; } .hero .places { margin-block: .7rem 0; position: relative; z-index: 1; } #side { order: 1; } .hero .say > .turns { order: 2; width: 100%; background: var(--earth); color: var(--on-earth); padding: .6rem max(1.25rem, (100% - 76rem) / 2) .8rem; } .hero .tale .btn:not(.go) { background: none; } }
-/* a phone lying down: name and places on the left, and the meadow behind them */
-@media (max-height: 559px) and (min-width: 640px) { .hero { display: grid; grid-template-rows: auto auto 1fr auto; } .hero > *, .hero .say > * { grid-column: 1; } #side { grid-row: 1 / 4; align-self: end; height: max(330px, 92svh); max-height: 420px; --wide: 1; } .hero h1 { grid-row: 1; padding-top: 4.4rem; font-size: clamp(3rem, 8vw, 4.4rem); max-width: none; } .hero h1, .hero .bio, .hero .places { justify-self: center; z-index: 1; pointer-events: none; } .hero .places button { pointer-events: auto; } .hero .bio { grid-row: 2; } .hero .places { grid-row: 3; align-self: start; } .hero .say > .turns { grid-row: 4; } }
-.meadow .now { min-height: 48px; font-size: 1.15rem; } .hands > * { display: grid; gap: .7rem; } .meadow .slide { width: 100%; }
-.panel.meadow { gap: 1rem clamp(2rem, 6vw, 5rem); padding-block: 1.1rem 1.6rem; align-items: start; }
-@media (min-width: 900px) { .panel.meadow { grid-template-columns: 1fr 1fr; } } @media (min-width: 900px) and (min-height: 560px) { .hero .say { padding-bottom: 5rem; pointer-events: none; } .hero .say > * { pointer-events: auto; } .hero .bio { margin: .8rem 0 0; } }
-@media (max-width: 360px) { .top a[href="#lately"] { display: none; } }
-@media (hover: hover) { .hero .btn:not(.go):hover { background: color-mix(in srgb, currentColor 14%, var(--air-low)); } .places button:not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--ink) 12%, transparent); } } @media (prefers-reduced-motion: reduce) { .turns > * { transition: none !important; } }
-/* news */
-.late { display: grid; gap: 1.5rem clamp(2rem, 6vw, 5rem); padding-bottom: 0; } .late ul { list-style: none; margin: 0; padding: 0; width: 100%; } .late li { display: grid; border-bottom: 2px solid var(--line); padding-block: .5rem; } .late time { color: var(--soft); font-size: 1rem; } .late li a { font: 600 1.3rem/1.3 'Bricolage', system-ui, sans-serif; min-height: 48px; display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; } @media (min-width: 640px) { .late li { grid-template-columns: 12rem 1fr; align-items: center; } .late li a { min-height: 48px; } } @media (min-width: 900px) { .late { grid-template-columns: 5fr 7fr; } } @media (hover: hover) { .late li a:hover { text-decoration: underline; } }
-/* games */
-section.air { padding-block: clamp(4rem, 9vw, 7rem); } .head { display: grid; gap: 1.1rem; justify-items: start; margin-bottom: 2.4rem; }
-.games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 1.1rem; } .games a { color: inherit; text-decoration: none; display: block; } .games img { width: 100%; aspect-ratio: 2; object-fit: cover; border-radius: 10px; display: block; background: var(--line); } .games h3 { font-size: 1.15rem; margin-top: .7rem; } .games p { color: var(--soft); font-size: 1rem; line-height: 1.4; margin-top: .2rem; } .games .big { grid-column: 1 / -1; } .games .big h3 { font-size: 1.8rem; }
-@media (min-width: 760px) { .games { grid-template-columns: repeat(4, 1fr); } .games .big { grid-column: span 2; grid-row: span 2; } } .more { margin-top: 2.4rem; }
-/* books on their shelf */
-.shelf { display: grid; gap: 2.6rem clamp(1.5rem, 4vw, 3.5rem); } .book { display: grid; gap: 1rem; align-content: start; } .book img { width: min(100%, 17rem); aspect-ratio: 9 / 14; object-fit: cover; border-radius: 3px 8px 8px 3px; box-shadow: inset 6px 0 6px -4px #0006, 0 14px 24px -12px #0a163880; display: block; } .book .by { color: var(--soft); font-size: 1rem; } .book .acts a { min-height: 48px; display: inline-flex; align-items: center; padding-right: .6rem; font-weight: 600; }
-@media (min-width: 760px) { .shelf { grid-template-columns: repeat(3, 1fr); } .book .stand { border-bottom: 10px solid var(--delft); margin-inline: calc(clamp(1.5rem, 4vw, 3.5rem) / -2); padding-inline: calc(clamp(1.5rem, 4vw, 3.5rem) / 2); } .book:first-child .stand { margin-left: 0; padding-left: 0; } .book:last-child .stand { margin-right: 0; } }
-/* the watch */
-.watch { background: #e7e5db; color: #1b1c20; } .watch a:not(.btn) { color: #1b1c20; } .faces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; padding: 0; margin: 0; list-style: none; } .faces img { width: 100%; display: block; border: 9px solid #1b1c20; border-radius: 15px; background: #e7e5db; } .faces li { font-size: 1rem; text-align: center; } .faces span { display: block; margin-top: .3rem; } @media (min-width: 560px) { .faces { grid-template-columns: repeat(3, 1fr); } }
-/* the rest */
-.works { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8rem clamp(2rem, 5vw, 4rem); } .works p { color: var(--soft); margin-top: .3rem; max-width: 34rem; } .works a { display: inline-flex; min-height: 48px; align-items: center; } @media (min-width: 760px) { .works { grid-template-columns: 1fr 1fr; } }
-blockquote { margin: 0; font: 500 clamp(1.35rem, 2.6vw, 1.8rem)/1.35 'Bricolage', system-ui, sans-serif; max-width: 46rem; } blockquote + p { margin-top: .8rem; color: var(--soft); } .origin { margin-top: clamp(3rem, 6vw, 5rem); }
-/* the mark, step by step */
-.stage { position: relative; aspect-ratio: 5.8 / 4.6; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; } .stage svg { pointer-events: none; overflow: visible; } .stage .guide { transition: opacity .35s; opacity: 0; fill: none; stroke: var(--soft); stroke-width: .022; stroke-dasharray: .07 .06; } .stage .guide text { fill: var(--ink); stroke: none; font: 600 .19px 'Atkinson', system-ui, sans-serif; } .stage .solid { stroke-dasharray: none; stroke: var(--ink); stroke-width: .03; } .stage .dot { fill: var(--ink); stroke: none; } .stage #flat { fill: var(--ink); opacity: 0; transition: opacity .5s; }
-.steps { display: flex; gap: .4rem; padding: 0; margin: 0; list-style: none; } .steps button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line); background: none; color: inherit; font: 700 1.1rem 'Atkinson', system-ui, sans-serif; cursor: pointer; } .steps [aria-current] { background: var(--ink); border-color: var(--ink); color: var(--page); } .told { min-height: 13.5rem; } .told p { margin-top: .5rem; } .tilt { width: 100%; max-width: 26rem; } .tilt input { accent-color: var(--delft); width: 100%; height: 48px; margin: 0; display: block; } @media (max-width: 420px) { .steps { gap: .2rem; } .steps button { width: 46px; } } @media (min-width: 900px) { .told { min-height: 12rem; } }
-@media (max-width: 899px) { .build { gap: 1.1rem; } .build > .stack:first-child { display: contents; } .build > .stack:last-child { order: 1; } .steps, .told, #step-next { order: 2; justify-self: start; } .told { min-height: 11.5rem; } }
-@media (hover: hover) { .steps button:not([aria-current]):hover { border-color: var(--ink); } }
-@media (hover: hover) { .games a:hover h3 { text-decoration: underline; text-underline-offset: .2em; } .games a:hover img { outline: 4px solid var(--marigold); } }
-</style>
 </head>
 <body>
-<!-- ============================================================================
-     §2 HTML
-     ========================================================================= -->
-<header class="top"><nav class="wrap" aria-label="This page">
-  <a class="mark" href="#top" aria-label="Timeless Prototype, top of the page"><svg viewBox="-2.8 -1.8 5.6 3.6" aria-hidden="true"><use href="#woven"/></svg></a>
-  <a href="#lately">News</a><a href="#games">Games</a><a href="#books">Books</a>
-  <button class="icon" id="theme" type="button"></button>
-</nav></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="woven" d="M0.54 -0.894A1.25 1.25 0 0 0 0.53 -0.884L-0.884 0.53A0.75 0.75 0 0 1 -0.894 0.54A1.044 1.044 0 0 0 -0.54 0.894A1.25 1.25 0 0 0 -0.53 0.884L0.884 -0.53A0.75 0.75 0 0 1 0.894 -0.54A1.044 1.044 0 0 0 0.54 -0.894ZM1.28 -1.243A1.25 1.25 0 1 1 0.53 0.884L0.085 0.438L0.438 0.085L0.884 0.53A0.75 0.75 0 1 0 1.634 -0.717A1.784 1.784 0 0 0 1.28 -1.243ZM-1.28 1.243A1.25 1.25 0 1 1 -0.53 -0.884L-0.085 -0.438L-0.438 -0.085L-0.884 -0.53A0.75 0.75 0 1 0 -1.634 0.717A1.784 1.784 0 0 0 -1.28 1.243ZM1.546 0.616A1.664 1.664 0 0 0 -1.023 -1.313A1.37 1.37 0 0 1 -0.523 -1.04A1.164 1.164 0 0 1 1.046 0.511A0.63 0.63 0 0 0 1.546 0.616ZM-1.546 -0.616A1.664 1.664 0 0 0 1.023 1.313A1.37 1.37 0 0 1 0.523 1.04A1.164 1.164 0 0 1 -1.046 -0.511A0.63 0.63 0 0 0 -1.546 -0.616Z"/></svg>
-<main id="top">
-  <div class="hero" id="hero">
-    <div class="wrap say">
-      <h1>Timeless Prototype</h1>
-      <p class="bio">Code and wonder!</p>
-      <div class="places" role="tablist" aria-label="Five places in the meadow"><button type="button" role="tab" id="t-wizard" data-go="wizard" aria-controls="tale-wizard" aria-label="A Wizard's Home" title="A Wizard's Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V10h10v11M4.5 10L12 2.5 19.5 10zM10.5 21v-4.5h3V21M12 12.5v1"/></svg></button><button type="button" role="tab" id="t-klomper" data-go="klomper" aria-controls="tale-klomper" aria-label="The Klomper" title="The Klomper"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7.5" rx="9.5" ry="5.5"/><path d="M6.5 12.2V15h11v-2.8M8 15l-1.5 6M12 15v6M16 15l1.5 6"/></svg></button><button type="button" role="tab" id="t-books" data-go="books" aria-controls="tale-books" aria-label="Ecliptix" title="Ecliptix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 4.5 6 4.2 3 5v14c3-.8 6.500-.5 9 1.500 2.500-2 6-2.300 9-1.500V5c-3-.8-6.500-.5-9 1.500zM12 6.500v14"/></svg></button><button type="button" role="tab" id="t-watch" data-go="watch" aria-controls="tale-watch" aria-label="Liminal" title="Liminal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6.500" width="12" height="11" rx="2"/><path d="M8.500 6.500L9 2h6l.5 4.500M8.500 17.500L9 22h6l.5-4.500M12 9.500V12l2 1"/></svg></button><button type="button" role="tab" id="t-mark" data-go="mark" aria-controls="tale-mark" aria-label="The woven infinity" title="The woven infinity"><svg class="solid" viewBox="-2.8 -1.8 5.6 3.6" aria-hidden="true"><use href="#woven"/></svg></button></div>
-      <div class="turns">
-        <section class="tale p-wizard" id="tale-wizard" role="tabpanel" aria-labelledby="t-wizard"><h2>A Wizard's Home</h2><p>A cosy tower in an endless countryside. You learn a spell by watching somebody work, and you cast it in words of your own. One of more than sixty Idle Games.</p><div class="acts"><a class="btn go" href="/idlegames/wizards-home.html">Play it</a><a class="btn" href="#games">More games</a></div></section>
-        <section class="tale p-klomper" id="tale-klomper" role="tabpanel" aria-labelledby="t-klomper"><h2>The Klomper</h2><p>A balloon that walks on cans of water. Nobody animated this: it walks by real physics, and it does so right now.</p><div class="acts"><a class="btn go" href="/klomper/">Drive it in 3D</a><a class="btn" href="/walk/">How can it walk?</a></div></section>
-        <section class="tale p-books" id="tale-books" role="tabpanel" aria-labelledby="t-books"><h2>Ecliptix</h2><p>Three science fiction novels about Timeless Prototype and the sentient cube they share their life with. Written by a human and an AI together, and free to read.</p><div class="acts"><a class="btn go" href="#books">Choose a book</a></div></section>
-        <section class="tale p-watch" id="tale-watch" role="tabpanel" aria-labelledby="t-watch"><h2>Liminal</h2><p>Calm, legible firmware for the Watchy, an open <span style="white-space:nowrap">e-paper</span> wristwatch. This one is rather large, and it shows your own time.</p><div class="acts"><a class="btn go" href="https://github.com/TimelessP/watchyliminal">Put it on your Watchy</a><a class="btn" href="#liminal">All six faces</a></div></section>
-        <section class="tale p-mark" id="tale-mark" role="tabpanel" aria-labelledby="t-mark"><h2>The woven infinity</h2><p>The mark of Timeless Prototype since 1999. An infinity and a circle, over and under by turns.</p><div class="acts"><a class="btn go" href="#mark">Build it in six steps</a></div></section>
-      </div>
+<!-- §1 STAGE -->
+<header class="bar-top"><div class="wrap top">
+  <a class="mark" href="#home" aria-label="Timeless Prototype, the whole meadow"><svg viewBox="-2.8 -1.8 5.6 3.6" aria-hidden="true"><use href="#woven"/></svg></a>
+  <nav aria-label="Places"><a href="#games">Games</a><a href="#klomper">Klomper</a><a href="#books">Books</a><a href="#liminal">Watch</a><a href="#mark">Mark</a></nav>
+  <div class="icons"><button class="icon" id="motion" type="button"></button><button class="icon" id="theme" type="button"></button></div>
+</div></header>
+<main>
+  <div class="sky"><canvas id="stage" role="img"></canvas>
+    <div class="wrap heads">
+      <h1 class="title p-home" data-t="Timeless Prototype"><span>Timeless Prototype</span></h1>
+      <h2 class="title p-games" tabindex="-1" data-t="Idle Games"><span>Idle Games</span></h2><h2 class="title p-klomper" tabindex="-1" data-t="The Klomper"><span>The Klomper</span></h2><h2 class="title p-books" tabindex="-1" data-t="Ecliptix"><span>Ecliptix</span></h2><h2 class="title p-liminal" tabindex="-1" data-t="Liminal"><span>Liminal</span></h2><h2 class="title p-mark" tabindex="-1" data-t="The woven infinity"><span>The woven infinity</span></h2>
     </div>
-    <canvas id="side" role="img"></canvas>
+    <div id="signs"><a id="sign-games" href="#games">Idle Games</a><a id="sign-klomper" href="#klomper">The Klomper</a><a id="sign-books" href="#books">Ecliptix</a><a id="sign-liminal" href="#liminal">Liminal</a><a id="sign-mark" href="#mark">The mark</a></div>
+    <div class="soil"><b>As imagined</b><b>As it is made</b><input id="line" type="range" min="0" max="1000" step="1" value="580" aria-label="The line between what was imagined and how it is made"></div>
   </div>
-  <div class="earth"><div class="wrap panel meadow">
-      <div class="stack"><div class="turns what" style="width:100%">
-          <div class="p-wizard"><p class="dream">What if magic were useful, and you had to find your own words for it?</p><p class="bones">The tower of the game by its own measures, cut open. Fourteen steps go from the hall up to the study.</p></div>
-          <div class="p-klomper"><p class="dream">What if a wheel lost its rim, and walked on the spokes?</p><p class="bones">The arrows are forces. Helium lifts, the machine weighs it down, and the grass carries what is left.</p></div>
-          <div class="p-books"><p class="dream" id="book-if"></p><p class="bones">Eight chapters in each of the three, drawn as long as they are. The longest has 4,180 words.</p></div>
-          <div class="p-watch"><p class="dream">What if a watch kept quiet? This one sleeps between the minutes.</p><p class="bones">Every letter is a few strokes along a skeleton, so all sizes share one design. Nothing comes closer to the edge than 8 dots.</p></div>
-          <div class="p-mark"><p class="dream">What if an infinity went through a circle, and neither of them could leave?</p><p class="bones">The loops stand √2 × r from the middle, and that is why their lines cross at exactly 90°. The circle goes through both centres.</p></div>
-        </div><label class="check"><input type="checkbox" id="bones"><span>Show the structure</span></label></div>
-      <div class="turns hands">
-          <div class="p-wizard" role="group" aria-label="A Wizard's Home"><div class="row"><button class="icon" type="button" data-play="wizard"></button><p class="now" data-now="wizard" aria-live="polite"></p></div><div class="pick"><button class="btn" type="button" data-spell="door">The Doorway</button><button class="btn" type="button" data-spell="shear">The Shearing</button><button class="btn" type="button" data-spell="wisp">The Small Light</button></div></div>
-          <div class="p-klomper" role="group" aria-label="The Klomper"><div class="row"><button class="icon" id="play" type="button"></button><p class="now" id="now">Setting it down on the grass</p></div><label class="slide" data-dial="pace"><span>Hurry it</span><output></output><input type="range" min="4" max="14" step="1" value="8"></label></div>
-          <div class="p-books" role="group" aria-label="Ecliptix"><div class="row"><button class="icon" type="button" data-play="books"></button><p class="now" data-now="books" aria-live="polite"></p></div><div class="pick"><button class="btn" type="button" data-book="0">Ecliptix</button><button class="btn" type="button" data-book="1">The Shape of Now</button><button class="btn" type="button" data-book="2">Same Number Twice</button></div></div>
-          <div class="p-watch" role="group" aria-label="Liminal"><p class="now" data-now="watch" aria-live="polite"></p><div class="pick"><button class="btn" type="button" data-face="time">Time</button><button class="btn" type="button" data-face="calendar">Calendar</button><button class="btn" type="button" data-face="world">World</button><button class="btn" type="button" id="night">Dark</button></div></div>
-          <div class="p-mark" role="group" aria-label="The woven infinity"><div class="row"><button class="icon" type="button" data-play="mark"></button><p class="now" data-now="mark"></p></div><label class="slide"><span>Turn it</span><output id="o-turn"></output><input id="turn" type="range" min="-180" max="180" step="1"></label></div>
-      </div>
-  </div></div>
+  <div class="band">
+    <div class="place p-home"><div class="wrap hand"><p class="now">Code and wonder!</p><p class="says">Games, tools, novels, and machines that ought not to work. Pull the line across them to see how each is made.</p></div></div>
+    <div class="place p-games"><div class="wrap hand" role="group" aria-label="Spells"><p class="now" data-now="games" aria-live="polite"></p><div class="pick"><button class="btn" type="button" data-spell="door">The Doorway</button><button class="btn" type="button" data-spell="shear">The Shearing</button><button class="btn" type="button" data-spell="wisp">The Small Light</button></div></div></div>
+    <div class="place p-klomper"><div class="wrap hand" role="group" aria-label="The machine"><p class="now" id="now">Setting it down on the grass</p><label class="slide" data-dial="pace"><span>Hurry it</span><output></output><input type="range" min="4" max="14" step="1" value="8"></label></div></div>
+    <div class="place p-books"><div class="wrap hand" role="group" aria-label="Which book"><p class="now" data-now="books" aria-live="polite"></p><div class="pick"><button class="btn" type="button" data-book="0">Ecliptix</button><button class="btn" type="button" data-book="1">The Shape of Now</button><button class="btn" type="button" data-book="2">Same Number Twice</button></div></div></div>
+    <div class="place p-liminal"><div class="wrap hand" role="group" aria-label="Which face"><p class="now" data-now="liminal" aria-live="polite"></p><div class="pick"><button class="btn" type="button" data-face="time">Time</button><button class="btn" type="button" data-face="calendar">Calendar</button><button class="btn" type="button" data-face="world">World</button><button class="btn" type="button" id="night">Dark</button></div></div></div>
+    <div class="place p-mark"><div class="wrap hand" role="group" aria-label="Turning the mark"><p class="now" data-now="mark"></p><div class="pick"><button class="btn" type="button" id="hold">Hold it</button></div><label class="slide"><span>Turn it</span><output id="o-turn"></output><input id="turn" type="range" min="-180" max="180" step="1"></label></div></div>
+  </div>
 
-  <section class="air wrap late" id="lately" aria-labelledby="n-title">
-    <h2 id="n-title">Lately</h2>
-    <div class="stack"><ul>
+  <!-- §2 HOME -->
+  <section class="place p-home" aria-label="Timeless Prototype">
+    <div class="wrap more late"><h2>Lately</h2>
+      <div class="stack"><ul>
         <!--LATELY-->
-      </ul><a class="btn" href="/feed/">All the news, and the feed</a></div>
+      </ul><a class="btn" href="/feed/">All the news, and the feed</a></div></div>
+    <div class="wrap more"><div class="head"><h2>Also on the workbench</h2></div>
+    <ul class="works">
+      <li><h3>Procedural Cup Final</h3><p>A football match that has never been played before, with live commentary.</p><a href="/soccer/">Watch the match</a></li>
+      <li><h3>Fantasy Computers</h3><p>Three machines that never existed, with switches you can flip. One of them has 16 bytes of memory.</p><a href="/fantasycomputers/">Switch one on</a></li>
+      <li><h3>webamp deluxe</h3><p>A music player for your own files, which stay in your own browser.</p><a href="/webamp/">Play some music</a></li>
+      <li><h3>FileCity</h3><p>Your folders as a glowing city that you fly through.</p><a href="https://github.com/TimelessP/filecity">Get the code</a></li>
+      <li><h3>Airship Zero</h3><p>A complete design for an airship simulator, and a challenge: let your coding agents build it.</p><a href="https://github.com/TimelessP/airshipzero">Take the challenge</a></li>
+      <li><h3>WarTime</h3><p>A tabletop game of strategy. You print the pieces yourself, in 3D.</p><a href="https://github.com/TimelessP/wartime">Get the pieces and the rules</a></li>
+    </ul>
+    <div class="origin"><blockquote>“When I was young, my friends and I used to play a battle game using pen and paper. We would draw our islands, bases, airfields, and all the military units, such as infantry, aircraft, ships, tanks, turrets, etc.”</blockquote><p>Timeless Prototype, on <a href="https://github.com/TimelessP/wartime#origins">where WarTime comes from</a></p></div>
+    </div>
   </section>
 
-  <section class="air wrap" id="games" aria-labelledby="g-title">
-    <div class="head"><h2 id="g-title">Idle Games</h2><p class="lead">More than sixty games and tools that run in your browser. There is no account to make, and once installed they play offline.</p></div>
+  <!-- §3 GAMES -->
+  <section class="place p-games" aria-label="Idle Games">
+    <div class="duo"><div class="if"><h2>What if magic were useful, and you had to find your own words for it?</h2><p>That is A Wizard's Home: a cosy tower in an endless countryside. You learn a spell by watching somebody work, and you cast it in words of your own.</p><div class="acts"><a class="btn go" href="/idlegames/wizards-home.html">Play it</a><a class="btn" href="/idlegames/">All the games and tools</a></div></div>
+      <div class="how"><h3>The tower, cut open</h3><p>Drawn by the game's own measures. The stairs go up along the wall, from the hall to the study.</p><dl class="facts"><div><dt>across, walls and all</dt><dd>11.4 m</dd></div><div><dt>treads up to the study</dt><dd>14</dd></div><div><dt>from the hall to the floor above</dt><dd>3.35 m</dd></div><div><dt>from there to the roof</dt><dd>4.7 m</dd></div></dl></div></div>
+    <div class="wrap more"><div class="head"><h2>More than sixty of them</h2><p class="lead">Games and tools that run in your browser. There is no account to make, and once installed they play offline.</p></div>
     <div class="games">
       <a class="big" href="/idlegames/wizards-home.html"><img src="assets/img/games/wizards-home.webp" alt="" width="640" height="320"><h3>A Wizard's Home</h3><p>A cosy tower in an endless countryside, with useful magic. You learn a spell by watching somebody work, and you cast it in words of your own.</p></a>
       <a href="/idlegames/cavelife.html"><img src="assets/img/games/cavelife.webp" alt="" loading="lazy" width="640" height="320"><h3>Cavelife</h3><p>Dig a goblin home deep underground. It can be played by ear.</p></a>
@@ -155,44 +118,62 @@ blockquote { margin: 0; font: 500 clamp(1.35rem, 2.6vw, 1.8rem)/1.35 'Bricolage'
       <a href="/idlegames/pb100.html"><img src="assets/img/games/pb100.webp" alt="" loading="lazy" width="640" height="320"><h3>PB-100</h3><p>The pocket computer of 1982, key for key.</p></a>
       <a href="/idlegames/onetimepad.html"><img src="assets/img/games/onetimepad.webp" alt="" loading="lazy" width="640" height="320"><h3>One-Time Pad</h3><p>Make cipher pads, and learn what perfect secrecy costs.</p></a>
     </div>
-    <p class="more"><a class="btn go" href="/idlegames/">See all the games and tools</a></p>
+    <p style="margin-top:2.4rem"><a class="btn go" href="/idlegames/">See all the games and tools</a></p></div>
+  <div class="next"><div class="wrap"><a href="#klomper"><span>Next: The Klomper</span><b>What if a wheel lost its rim, and walked on the spokes?</b></a></div></div>
   </section>
 
-  <section class="air wrap" id="books" aria-labelledby="b-title" style="padding-top:0">
-    <div class="head"><h2 id="b-title">Ecliptix</h2><p class="lead">Three science fiction novels about Timeless Prototype and the sentient cube they share their life with. Each was written by a human and an AI together, and all three are free to read.</p></div>
+  <!-- §4 KLOMPER -->
+  <section class="place p-klomper" aria-label="The Klomper">
+    <div class="duo"><div class="if"><h2>What if a wheel lost its rim, and walked on the spokes?</h2><p>A balloon carries a deck. Eight wheels stand along its rails, and from the rim of each hangs a rope with a can of water. Those are the feet.</p><div class="acts"><a class="btn go" href="/klomper/">Drive it in 3D</a></div></div>
+      <div class="how"><h3>Nothing moves unless something pushes it</h3><p>That was the one rule of the simulation. Under it, the answer turned out to be yes. A can on the grass holds the end of its rope while the rim above rolls on, so every rope works like a spoke.</p><p>The arrows are forces. Helium lifts, the machine weighs it down, and the grass carries what is left.</p><div class="acts"><a class="btn" href="https://github.com/TimelessP/klomper/blob/main/docs/PHYSICS.md">Read the physics</a></div></div></div>
+    <div class="earth"><div class="wrap about">
+      <div class="two">
+        <div class="stack"><h2>Follow the load</h2><p>Helium lifts, and everything else takes its share. What is left over helps to carry the feet, and the rest of their weight stands on the meadow. For the whole machine with a wizard aboard, that is about as much as one person.</p><p>It has to be just about that much. With too little helium the feet drag. With too much, nothing presses on the grass, and friction needs something to press.</p><p class="note">These are live. Give it more helium or less, and watch the last two bars.</p><label class="slide" data-dial="helium"><span>Helium</span><output></output><input type="range" min="80" max="120" step="5" value="100"></label></div>
+        <div class="loads" id="loads"></div>
+      </div>
+      <div class="two flip">
+        <div class="stack"><h2>Hurry it, and it walks backwards</h2><p>Each dot is a walk of forty seconds, with another rope or another pace. Neither of the two decides the direction. What does is how often a foot could swing there and back while its wheel turns once.</p><p>Below 1.3 swings it goes backwards, above 1.4 forwards, for every rope we tried. A foot is a pendulum, and it won't be hurried.</p><p class="note">The ring is the machine above, with the wizard steering. Try a pace of 12, then shorten the ropes to 2.5 m. Close to the limit it can't always make up its mind.</p><label class="slide" data-dial="pace"><span>Pace</span><output></output><input type="range" min="4" max="14" step="1" value="8"></label><label class="slide" data-dial="rope"><span>Ropes</span><output></output><input type="range" min="2.5" max="6" step="0.1" value="4.3"></label></div>
+        <div style="width:100%"><svg id="chart" viewBox="0 0 640 430" role="img" aria-label="Speed against swings in one wheel turn, for twenty walks. All walks below 1.3 swings go backwards, all above 1.4 go forwards."></svg><p class="tip note" id="tip"></p><details><summary>The same walks as a table</summary><div class="scroll" id="table"></div></details></div>
+      </div>
+      <div class="stack"><h2>Is it honest?</h2><p>Nobody knows how a walking balloon ought to behave, so we tested its parts on questions that do have answers.</p>
+        <ul class="tests"><li><h3>A foot on its rope</h3><p>Swings there and back in 4.35 seconds. The formula says 4.30.</p></li><li><h3>A can thrown along the grass</h3><p>Slides 0.74 metres. The formula says 0.76.</p></li><li><h3>Everybody cranking and jumping in empty space</h3><p>The machine goes nowhere. Its momentum stays at zero.</p></li><li><h3>What it leaves out</h3><p>In here the ropes can't tangle. Real ones would, and that may be the hardest part of building one.</p></li></ul></div>
+    </div></div>
+  <div class="next"><div class="wrap"><a href="#books"><span>Next: Ecliptix</span><b>What if the world were a simulation, and somebody proved it by accident?</b></a></div></div>
+  </section>
+
+  <!-- §5 BOOKS -->
+  <section class="place p-books" aria-label="Ecliptix">
+    <div class="duo"><div class="if"><h2 id="book-if">What if the world were a simulation, and somebody proved it by accident?</h2><p>Three science fiction novels about Timeless Prototype and the sentient cube they share their life with. Each was written by a human and an AI together, and all three are free to read.</p></div>
+      <div class="how"><h3>Eight chapters in each</h3><p>On the blue paper every chapter is drawn as long as it is.</p><dl class="facts"><div><dt>words in all three</dt><dd>62,818</dd></div><div><dt>words in the longest chapter</dt><dd>4,180</dd></div></dl></div></div>
+    <div class="wrap more">
     <div class="shelf">
       <article class="book"><div class="stand"><img src="assets/img/books/one.webp" alt="Cover: a thoughtful person beside a black cube, with the Earth in the window" loading="lazy" width="560" height="1003"></div><h3>Ecliptix</h3><p class="by">Book one. Claude Sonnet 5 and Timeless Prototype</p><p>A routine act of scientific rigour accidentally proves that the world is a simulation.</p><div class="acts"><a href="https://github.com/TimelessP/ecliptix-book-one/blob/main/Ecliptix_Book_One_Full_v2.md">Read</a><a href="https://github.com/TimelessP/ecliptix-book-one/raw/main/Ecliptix_Book_One_Second_Edition.epub">EPUB</a><a href="https://github.com/TimelessP/ecliptix-book-one/raw/main/Ecliptix_Book_One_Second_Edition.pdf">PDF</a></div></article>
       <article class="book"><div class="stand"><img src="assets/img/books/two.webp" alt="Cover: a person in uniform walks past a window filled by the Earth, its fault lines glowing" loading="lazy" width="560" height="1003"></div><h3>The Shape of Now</h3><p class="by">Book two. Claude Sonnet 4.6 and Timeless Prototype</p><p>There is a record of every moment that ever was. What it tells about Mars asks for a choice without a right answer.</p><div class="acts"><a href="https://github.com/TimelessP/ecliptix-book-two/blob/main/FULL_MANUSCRIPT.md">Read</a></div></article>
       <article class="book"><div class="stand"><img src="assets/img/books/three.webp" alt="Cover: dawn over a strait, seen from a lounge with bread, tea and the cube on a map table" loading="lazy" width="620" height="924"></div><h3>Same Number Twice</h3><p class="by">Book three. Claude Opus 5.5 and Timeless Prototype</p><p>Six circuit boards turn up in Rotterdam that should not exist. About a secret number that is safe used once, and fatal used twice.</p><div class="acts"><a href="https://github.com/TimelessP/ecliptix-book-three/blob/main/FULL_MANUSCRIPT.md">Read</a><a href="https://github.com/TimelessP/ecliptix-book-three/raw/main/Ecliptix_Book_Three.epub">EPUB</a><a href="https://github.com/TimelessP/ecliptix-book-three/raw/main/Ecliptix_Book_Three.pdf">PDF</a></div></article>
     </div>
+    </div>
+  <div class="next"><div class="wrap"><a href="#liminal"><span>Next: Liminal</span><b>What if a watch kept quiet?</b></a></div></div>
   </section>
 
-  <section class="air watch" id="liminal" aria-labelledby="l-title"><div class="wrap two">
-    <div class="stack"><h2 id="l-title">Liminal</h2><p class="lead">Calm, legible firmware for the Watchy, an open <span style="white-space:nowrap">e-paper</span> wristwatch.</p><p>Six faces drawn in a pixel typeface of their own. Summer time looks after itself in eighty cities. It sleeps between the minutes, and wakes in under half a second to redraw.</p><a class="btn" href="https://github.com/TimelessP/watchyliminal">Put it on your Watchy</a></div>
-    <ul class="faces"><li><img src="assets/img/liminal/time.png" alt="Large rounded digits, the date, steps, weather and sunrise" loading="lazy" width="400" height="400"><span>Time</span></li><li><img src="assets/img/liminal/calendar.png" alt="A month, with today marked" loading="lazy" width="400" height="400"><span>Calendar</span></li><li><img src="assets/img/liminal/sky.png" alt="Sunrise, sunset, the length of the day and the moon" loading="lazy" width="400" height="400"><span>Sun and moon</span></li><li><img src="assets/img/liminal/activity.png" alt="Steps of the day and the week" loading="lazy" width="400" height="400"><span>Activity</span></li><li><img src="assets/img/liminal/world.png" alt="The time in four cities" loading="lazy" width="400" height="400"><span>World</span></li><li><img src="assets/img/liminal/logo.png" alt="A picture of your own choice, here a logo" loading="lazy" width="400" height="400"><span>Picture</span></li></ul>
-  </div></section>
-
-  <section class="air wrap" id="more" aria-labelledby="m-title">
-    <div class="head"><h2 id="m-title">Also on the workbench</h2></div>
-    <ul class="works">
-      <li><h3>The Klomper</h3><p>A balloon that walks on eight cans of water. In its simulation, nothing moves unless something pushes it.</p><a href="/klomper/">Drive it in 3D</a> &nbsp; <a href="/walk/">See how it can walk</a></li>
-      <li><h3>Procedural Cup Final</h3><p>A football match that has never been played before, with live commentary.</p><a href="/soccer/">Watch the match</a></li>
-      <li><h3>Fantasy Computers</h3><p>Three machines that never existed, with switches you can flip. One of them has 16 bytes of memory.</p><a href="/fantasycomputers/">Switch one on</a></li>
-      <li><h3>webamp deluxe</h3><p>A music player for your own files, which stay in your own browser.</p><a href="/webamp/">Play some music</a></li>
-      <li><h3>FileCity</h3><p>Your folders as a glowing city that you fly through.</p><a href="https://github.com/TimelessP/filecity">Get the code</a></li>
-      <li><h3>Airship Zero</h3><p>A complete design for an airship simulator, and a challenge: let your coding agents build it.</p><a href="https://github.com/TimelessP/airshipzero">Take the challenge</a></li>
-      <li><h3>WarTime</h3><p>A tabletop game of strategy. You print the pieces yourself, in 3D.</p><a href="https://github.com/TimelessP/wartime">Get the pieces and the rules</a></li>
-    </ul>
-    <div class="origin"><blockquote>“When I was young, my friends and I used to play a battle game using pen and paper. We would draw our islands, bases, airfields, and all the military units, such as infantry, aircraft, ships, tanks, turrets, etc.”</blockquote><p>Timeless Prototype, on <a href="https://github.com/TimelessP/wartime#origins">where WarTime comes from</a></p></div>
+  <!-- §6 LIMINAL -->
+  <section class="place p-liminal" aria-label="Liminal">
+    <div class="duo"><div class="if"><h2>What if a watch kept quiet?</h2><p>Liminal is calm, legible firmware for the Watchy, an open <span style="white-space:nowrap">e-paper</span> wristwatch. It sleeps between the minutes, and wakes in under half a second to redraw. The one in the meadow shows your own time.</p><div class="acts"><a class="btn go" href="https://github.com/TimelessP/watchyliminal">Put it on your Watchy</a></div></div>
+      <div class="how"><h3>Letters with a skeleton</h3><p>Every letter is a few strokes along a skeleton, so all sizes share one design.</p><dl class="facts"><div><dt>dots on the screen</dt><dd>200 × 200</dd></div><div><dt>kept free along the edge</dt><dd>8 dots</dd></div><div><dt>cities where summer time looks after itself</dt><dd>80</dd></div><div><dt>faces</dt><dd>6</dd></div></dl></div></div>
+    <div class="wrap more"><div class="head"><h2>All six faces</h2></div><ul class="faces"><li><img src="assets/img/liminal/time.png" alt="Large rounded digits, the date, steps, weather and sunrise" loading="lazy" width="400" height="400"><span>Time</span></li><li><img src="assets/img/liminal/calendar.png" alt="A month, with today marked" loading="lazy" width="400" height="400"><span>Calendar</span></li><li><img src="assets/img/liminal/sky.png" alt="Sunrise, sunset, the length of the day and the moon" loading="lazy" width="400" height="400"><span>Sun and moon</span></li><li><img src="assets/img/liminal/activity.png" alt="Steps of the day and the week" loading="lazy" width="400" height="400"><span>Activity</span></li><li><img src="assets/img/liminal/world.png" alt="The time in four cities" loading="lazy" width="400" height="400"><span>World</span></li><li><img src="assets/img/liminal/logo.png" alt="A picture of your own choice, here a logo" loading="lazy" width="400" height="400"><span>Picture</span></li></ul></div>
+  <div class="next"><div class="wrap"><a href="#mark"><span>Next: The woven infinity</span><b>What if an infinity went through a circle, and neither of them could leave?</b></a></div></div>
   </section>
 
-  <section class="air wrap" id="mark" aria-labelledby="w-title" style="padding-top:0">
+  <!-- §7 MARK -->
+  <section class="place p-mark" aria-label="The woven infinity">
+    <div class="duo"><div class="if"><h2>What if an infinity went through a circle, and neither of them could leave?</h2><p>This has been the mark of Timeless Prototype since 1999. An infinity and a circle, over and under by turns.</p></div>
+      <div class="how"><h3>One choice, and the rest follows</h3><p>The loops stand √2 × r from the middle, and that is why their lines cross at exactly a right angle. The circle goes through both centres.</p><dl class="facts"><div><dt>the radius of the circle</dt><dd>√2 × r</dd></div><div><dt>where the lines cross</dt><dd>90°</dd></div></dl></div></div>
+    <div class="wrap more">
     <div class="two build">
-      <div class="stack"><h2 id="w-title">The woven infinity</h2><p class="lead">The mark of Timeless Prototype since 1999. Decide that its loops are true circles, and nearly everything else follows.</p>
+      <div class="stack"><h2>Build it in six steps</h2><p class="lead">Decide that its loops are true circles, and nearly everything else follows.</p>
         <ol class="steps" id="steps"></ol>
         <div class="told" aria-live="polite"><h3 id="step-name"></h3><p id="step-text"></p></div>
         <button class="btn go" id="step-next" type="button"></button></div>
-      <div class="stack" style="justify-items:stretch"><div class="stage" id="stage"><canvas id="weave" role="img" aria-label="The two strands of the woven infinity"></canvas>
+      <div class="stack" style="justify-items:stretch"><div class="bench" id="bench"><canvas id="weave" role="img" aria-label="The two strands of the woven infinity"></canvas>
           <svg viewBox="-2.9 -2.3 5.8 4.6" aria-hidden="true">
             <g class="guide" data-at="0"><path d="M.707 -.707A1 1 0 0 0 .707 .707M-.707 -.707A1 1 0 0 1 -.707 .707"/><path class="solid" d="M1.414 0L2.121 -.707M-1.414 0L-2.121 -.707"/><circle class="dot" cx="1.414" cy="0" r=".055"/><circle class="dot" cx="-1.414" cy="0" r=".055"/><text x="1.66" y="-.52">r</text><text x="-1.76" y="-.52">r</text></g>
             <g class="guide" data-at="1"><path d="M-1.414 0H1.414"/><path class="solid" d="M-.16 -.16L0 -.32L.16 -.16"/><circle class="dot" cx="1.414" cy="0" r=".055"/><circle class="dot" cx="-1.414" cy="0" r=".055"/><text x="0" y="-.45" text-anchor="middle">90°</text><text x=".95" y="-.09" text-anchor="middle">√2 × r</text><text x="-.95" y="-.09" text-anchor="middle">√2 × r</text></g>
@@ -200,6 +181,8 @@ blockquote { margin: 0; font: 500 clamp(1.35rem, 2.6vw, 1.8rem)/1.35 'Bricolage'
             <use id="flat" href="#woven"/></svg></div>
         <label class="tilt"><span>Look at it from above, or from the side</span><input id="tilt" type="range" min="0" max="90" value="0"></label></div>
     </div>
+    </div>
+  <div class="next"><div class="wrap"><a href="#games"><span>Next: Idle Games</span><b>What if magic were useful, and you had to find your own words for it?</b></a></div></div>
   </section>
 </main>
 
@@ -212,87 +195,40 @@ blockquote { margin: 0; font: 500 clamp(1.35rem, 2.6vw, 1.8rem)/1.35 'Bricolage'
 </div></footer>
 
 <script type="module">
-import { $, root, clamp, el, still, STORE, HERE, THEME, fit, playing } from './assets/js/site.js';
-import { meadow, klomper, bumps } from './assets/js/klomper-draw.js';
+import { $, root, still, HERE, THEME, playing } from './assets/js/site.js';
+import { STAGE } from './assets/js/stage.js';
 import { RUN } from './assets/js/klomper-run.js';
 import { TOWER, BOOKS, WATCH, MARK } from './assets/js/places.js';
+import { LOADS, CHART } from './assets/js/klomper-numbers.js';
+import { WEAVE } from './assets/js/weave.js';
 const all = (q) => [...document.querySelectorAll(q)];
 
 // =============================================================================
-// §3 MEADOW  -  five places on a ring, one at a time. `at` is where we look, in places; `to` is where we are going. Both may grow
-//   for ever, so the way round is always the short one. It only draws while something moves and somebody can see it
+// §8 SCRIPT  -  the address says where we are: #games, #klomper, and so on. Anything else is the whole meadow
 // =============================================================================
-const MEADOW = { cv: $('side'), at: 0, to: 0, bones: 0, seen: true, last: 0,
-  LIST: [{ id: 'wizard', it: TOWER, says: 'A round stone tower with a thatched roof on a meadow. A wizard stands beside it, and three sheep graze.' }, { id: 'klomper', says: 'The Klomper from the side: a balloon carries a deck with a wizard on it, and cans of water hang on ropes from the wheels along its rail. It walks over the meadow.' }, { id: 'books', it: BOOKS, says: 'Three novels as tall as houses stand on the meadow, and beside them a black cube that steams a little.' }, { id: 'watch', it: WATCH, says: 'A wristwatch as tall as a house stands on the meadow. It shows your own time.' }, { id: 'mark', it: MARK, says: 'The woven infinity, cut from steel plate, turns on a post in the meadow.' }],
-  get i() { return ((Math.round(this.to) % 5) + 5) % 5; }, get here() { return this.LIST[this.i]; }, wrap: (d) => ((d + 2.5) % 5 + 5) % 5 - 2.5,
-  boot() { const i = Math.max(0, this.LIST.findIndex((p) => p.id === root.dataset.place)); this.at = this.to = i; for (const b of all('[data-go]')) b.addEventListener('click', () => this.go(b.dataset.go));
-    $('hero').querySelector('.places').addEventListener('keydown', (e) => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], n = e.key === 'Home' ? 0 : e.key === 'End' ? 4 : s ? (this.i + s + 5) % 5 : -1; if (n < 0) return; e.preventDefault(); this.go(this.LIST[n].id); $(`t-${this.LIST[n].id}`).focus(); });
-    for (const { id, it } of this.LIST) { const b = document.querySelector(`[data-play="${id}"]`); if (!b) continue; it.on = !still.matches; b.addEventListener('click', () => { it.on = !it.on; this.tell(); this.wake(); }); }
-    for (const b of all('[data-spell]')) b.addEventListener('click', () => this.act(b.dataset.spell)); for (const b of all('[data-book]')) b.addEventListener('click', () => this.act(+b.dataset.book)); for (const b of all('[data-face]')) b.addEventListener('click', () => this.act(b.dataset.face)); $('night').addEventListener('click', () => { WATCH.dark = !WATCH.dark; this.tell(); this.wake(); }); $('turn').addEventListener('input', (e) => { MARK.on = MARK.home = false; MARK.yaw = +e.target.value; this.tell(); this.wake(); });
-    const x = $('bones'); x.checked = 'bones' in root.dataset; this.bones = +x.checked; x.addEventListener('change', () => { if (x.checked) root.dataset.bones = ''; else delete root.dataset.bones; HERE.set('bones', x.checked ? '1' : null); if (x.checked) { this.wind = MARK.on; MARK.home = true; MARK.on = false; } else if (this.wind) MARK.on = !(this.wind = MARK.home = false); this.tell(); this.wake(); }); if (x.checked) MARK.yaw = 0, MARK.on = false;
-    new IntersectionObserver((l) => { this.seen = l.at(-1).isIntersecting; this.wake(); RUN.wake(); }).observe($('hero')); document.addEventListener('visibilitychange', () => this.wake()); new ResizeObserver(() => { this.size = fit(this.cv); this.draw(); }).observe(this.cv); this.size = fit(this.cv); this.hold();
-    RUN.boot(() => this.seen && this.here.id === 'klomper', () => { if (!this.raf) this.draw(); }); this.arrive(); },
-  go(id) { const n = this.LIST.findIndex((p) => p.id === id), d = this.wrap(n - this.i); if (!d) return; this.to = Math.round(this.to) + d; if (still.matches) this.at = this.to; root.dataset.place = id; this.arrive(); },
-  /** everything on the page that knows where we are */
-  arrive() { const { id, says } = this.here; root.dataset.place = id; for (const b of all('[data-go]')) { const on = b.dataset.go === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; } this.cv.setAttribute('aria-label', says); HERE.set('place', id); STORE.set('place', id); if (id === 'books') BOOKS.load(() => this.draw()); this.tell(); this.wake(); RUN.wake(); if (id === 'klomper') RUN.start(); },
-  /** a spell, a book or a face, chosen by its button or on the drawing */
-  act(what) { const { id } = this.here; if (id === 'wizard') TOWER.say(what); if (id === 'books') BOOKS.pick = what; if (id === 'watch') WATCH.face = what; if (still.matches) for (let n = 0; n < 90; n++) this.here.it.step(.05); this.tell(); this.wake(); },
+const PAGE = { at: root.dataset.at,
+  NAME: { home: 'Timeless Prototype', games: 'Idle Games', klomper: 'The Klomper', books: 'Ecliptix', liminal: 'Liminal', mark: 'The woven infinity' },
+  SEES: { home: 'A meadow with five things in it: a wizard\u2019s tower, a balloon that walks, three novels, a wristwatch as tall as a house, and the woven infinity cut from steel.', games: 'A round stone tower with a thatched roof. A wizard stands beside it, and three sheep graze. Right of the line the tower is cut open.', klomper: 'The Klomper from the side: a balloon carries a deck with a wizard on it, and cans of water hang on ropes from the wheels along its rail. Right of the line, arrows show the forces.', books: 'Three novels as tall as houses, and beside them a black cube that steams a little. Right of the line the books show their chapters.', liminal: 'A wristwatch as tall as a house shows your own time. Right of the line its letters show their skeletons.', mark: 'The woven infinity, cut from steel plate, turns on a post. Right of the line are the circles and lines it is built from.' },
   IF: ['What if the world were a simulation, and somebody proved it by accident?', 'What if there were a record of every moment that ever was?', 'What if a number were safe used once, and fatal used twice?'],
-  tell() { for (const { id, it } of this.LIST) { const n = document.querySelector(`[data-now="${id}"]`); if (n && n.textContent !== it.now()) n.textContent = it.now(); const p = document.querySelector(`[data-play="${id}"]`); if (p) playing(p, it.on, { wizard: 'the smoke and the sheep', books: 'the steam', mark: 'the turning' }[id]); } const press = (q, f) => { for (const b of all(q)) b.setAttribute('aria-pressed', f(b.dataset)); }; press('[data-spell]', (d) => TOWER.want[d.spell]); press('[data-book]', (d) => +d.book === BOOKS.pick); press('[data-face]', (d) => d.face === WATCH.face); press('#night', () => WATCH.dark); $('book-if').textContent = this.IF[BOOKS.pick]; this.turned(); },
-  turned() { const y = Math.round(this.wrapped(MARK.yaw)), t = `${y}°`.replace('-', '\u2212'); if (document.activeElement !== $('turn') || MARK.on || MARK.home) $('turn').value = y; $('o-turn').textContent = t; document.querySelector('[data-now="mark"]').textContent = MARK.on ? 'The wind turns it' : 'Standing still'; }, wrapped: (a) => ((a + 180) % 360 + 360) % 360 - 180,
-  /** drag or swipe the meadow to the next place, or tap on something that stands there */
-  hold() { const c = this.cv; let d = null; const spot = (e) => { const r = c.getBoundingClientRect(), v = this.view(); return this.here.it?.tap((e.clientX - r.left - v.X0) / v.k, (v.Y0 - e.clientY + r.top) / v.k) ?? null; };
-    c.addEventListener('pointerdown', (e) => { if (e.button || d) return; d = { id: e.pointerId, x: e.clientX, from: this.at, t: e.timeStamp, far: false }; c.setPointerCapture(e.pointerId); }); c.addEventListener('pointermove', (e) => { if (!d) { if (e.pointerType === 'mouse') c.classList.toggle('over', spot(e) !== null); return; } if (e.pointerId !== d.id) return; const x = e.clientX - d.x; if (!d.far && Math.abs(x) > 9) { d.far = true; c.classList.add('held'); } if (d.far) { this.held = true; this.at = d.from - x / this.view().span; this.wake(); } });
-    const end = (e, ok) => { if (!d || e.pointerId !== d.id) return; const x = e.clientX - d.x, fast = Math.abs(x) / Math.max(1, e.timeStamp - d.t) > .35, far = d.far; d = null; this.held = false; c.classList.remove('held'); if (far) { if (ok && (fast || Math.abs(x) > this.view().span * .22)) this.go(this.LIST[(this.i + (x < 0 ? 1 : 4)) % 5].id); this.wake(); } else if (ok) { const s = spot(e); if (s !== null) this.act(s); } }; c.addEventListener('pointerup', (e) => end(e, true)); c.addEventListener('pointercancel', (e) => end(e, false)); },
-  view() { const { W, H } = this.size, wide = !!getComputedStyle(this.cv).getPropertyValue('--wide'), k = Math.min((H - 46 - (wide ? 56 : 8)) / 16.4, W / (wide ? 22 : 13.4)), X0 = W * (wide ? .7 : .5); return { W, H, k, X0, Y0: H - 46, span: X0 + 9 * k }; },
-  draw() { if (!this.size?.W) return; const v = this.view(), { d } = this.size, g = this.cv.getContext('2d'), F = RUN.F, C = THEME.ink; Object.assign(v, { C, d, dark: THEME.dark() }); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, v.W, v.H); const base = g.getTransform(), off = this.LIST.map((_, i) => this.wrap(i - this.at)), kx = off[1] * v.span / v.k, near = clamp(1.6 - Math.abs(off[1]) * 2, 0, 1), land = F && Math.abs(off[1]) < 1.6 ? bumps(F) : () => 0;
-    meadow(g, { ...v, D: this.at * v.span / v.k + (F ? F.dist : 0), land: (s) => land(s - kx), pegs: F && near ? { at: F.dist - kx, alpha: near } : null });
-    this.LIST.forEach(({ id, it }, i) => { const X0 = v.X0 + off[i] * v.span; if (X0 < -9 * v.k || X0 > v.W + 9 * v.k) return; g.save(); if (it) { g.translate(X0, v.Y0); g.scale(v.k, v.k); it.draw(g, { ...v, base, still: off[i] === 0 }, this.bones); } else if (F) klomper(g, F, { ...v, X0, forces: this.bones > .5 }); g.restore(); }); },
-  awake() { return this.seen && !document.hidden; }, wake() { clearTimeout(this.minute); if (this.awake() && !this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); } },
-  tick(t) { this.raf = 0; if (!this.awake()) return; const it = this.here.it, dt = clamp((t - this.last) / 1000, 0, .05), again = () => { this.raf = requestAnimationFrame((q) => this.tick(q)); }, want = $('bones').checked ? 1 : 0, busy = this.held || this.at !== this.to || this.bones !== want || this.kick;
-    if (!busy && t - this.last < 31) return again(); this.last = t; const q = still.matches ? 1 : 1 - Math.exp(-dt * 6); if (!this.held) this.at = Math.abs(this.to - this.at) < .0015 ? this.to : this.at + (this.to - this.at) * q; this.bones = Math.abs(want - this.bones) < .01 ? want : this.bones + (want - this.bones) * (still.matches ? 1 : 1 - Math.exp(-dt * 8));
-    this.kick = it ? it.step(dt) : false; if (it === MARK) this.turned(); this.draw(); if (this.held || this.at !== this.to || this.bones !== want || this.kick || (it && it !== WATCH && it.on)) again(); else if (it === WATCH) this.minute = setTimeout(() => this.wake(), 6e4 - Date.now() % 6e4 + 40); } };
+  where: () => { const h = location.hash.slice(1); return h in PAGE.NAME ? h : 'home'; },
+  boot() { if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); this.visit(a.hash.slice(1), !a.closest('nav')); });
+    addEventListener('popstate', (e) => { this.go(this.where()); scrollTo(0, e.state?.y ?? 0); }); let late = 0; addEventListener('scroll', () => { clearTimeout(late); late = setTimeout(() => history.replaceState({ y: scrollY }, ''), 250); }, { passive: true });
+    for (const b of all('[data-spell]')) b.addEventListener('click', () => this.act(b.dataset.spell)); for (const b of all('[data-book]')) b.addEventListener('click', () => this.act(+b.dataset.book)); for (const b of all('[data-face]')) b.addEventListener('click', () => this.act(b.dataset.face)); $('night').addEventListener('click', () => { WATCH.dark = !WATCH.dark; this.tell(); STAGE.wake(); });
+    $('hold').addEventListener('click', () => { MARK.hand = !MARK.hand; this.tell(); STAGE.wake(); }); $('turn').addEventListener('input', (e) => { MARK.hand = true; MARK.yaw = +e.target.value; this.tell(); STAGE.wake(); }); $('motion').addEventListener('click', () => { STAGE.motion(!STAGE.moving); HERE.set('motion', STAGE.moving ? 'on' : 'off'); this.tell(); });
+    const m = HERE.get('motion'); if (m) STAGE.moving = m === 'on'; const eye = new IntersectionObserver((l) => { this.reads = l.at(-1).isIntersecting; RUN.wake(); }); eye.observe($('loads').closest('.earth')); RUN.boot(() => (STAGE.seen || this.reads) && this.at === 'klomper', (F) => { if (!STAGE.raf && STAGE.seen) STAGE.draw(); if (this.at === 'klomper') { LOADS.show(F.kg); CHART.here(F); } }); LOADS.boot(); new ResizeObserver(() => { if ($('chart').getBoundingClientRect().width) CHART.boot(); }).observe($('chart')); CHART.boot(); WEAVE.boot();
+    STAGE.boot(this.at, (s) => s === 'moved' ? this.turned() : s.go ? this.visit(s.go, true) : this.act(s.act)); BOOKS.load(() => STAGE.draw()); RUN.start(); this.arrive(); },
+  /** a new entry in the history. Then the page starts at its top, like any other */
+  visit(id, focus) { const to = id in this.NAME ? id : 'home', far = to !== this.at; if (far) { history.replaceState({ y: scrollY }, ''); history.pushState({ y: 0 }, '', to === 'home' ? location.pathname : `#${to}`); this.go(to); } scrollTo({ top: 0, behavior: still.matches || far ? 'auto' : 'smooth' }); if (focus) document.querySelector(`.title.p-${to}`).focus({ preventScroll: true }); },
+  go(id) { if (id === this.at) return; this.at = id; this.arrive(); STAGE.go(id); },
+  /** everything on the page that knows where we are */
+  arrive() { const id = this.at; root.dataset.at = id; document.title = id === 'home' ? this.NAME.home : `${this.NAME[id]} - ${this.NAME.home}`; $('stage').setAttribute('aria-label', this.SEES[id]); for (const a of all('.top a')) a.hash === `#${id}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (id === 'mark') WEAVE.wake(); this.tell(); },
+  /** a spell, a book or a face, chosen by its button or on the drawing */
+  act(what) { const it = { games: TOWER, books: BOOKS, liminal: WATCH }[this.at]; if (!it) return; if (it === TOWER) TOWER.say(what); if (it === BOOKS) BOOKS.pick = what; if (it === WATCH) WATCH.face = what; if (still.matches) for (let n = 0; n < 90; n++) it.step(.05); this.tell(); STAGE.wake(); },
+  tell() { for (const [id, it] of [['games', TOWER], ['books', BOOKS], ['liminal', WATCH]]) { const n = document.querySelector(`[data-now="${id}"]`); if (n.textContent !== it.now()) n.textContent = it.now(); } const press = (q, f) => { for (const b of all(q)) b.setAttribute('aria-pressed', f(b.dataset)); }; press('[data-spell]', (d) => TOWER.want[d.spell]); press('[data-book]', (d) => +d.book === BOOKS.pick); press('[data-face]', (d) => d.face === WATCH.face); press('#night', () => WATCH.dark); press('#hold', () => MARK.hand); $('book-if').textContent = this.IF[BOOKS.pick]; playing($('motion'), STAGE.moving, 'everything that moves'); this.turned(); },
+  turned() { const y = Math.round(((MARK.yaw + 180) % 360 + 360) % 360 - 180); if (document.activeElement !== $('turn') || !MARK.hand) $('turn').value = y; $('o-turn').textContent = `${y}°`.replace('-', '\u2212'); const n = document.querySelector('[data-now="mark"]'); if (n.textContent !== MARK.now()) n.textContent = MARK.now(); } };
 
-// =============================================================================
-// §4 WEAVE  -  the mark in units of a loop's radius r. Loops round (±√2, 0), straight lines between them, a circle of radius √2.
-//   Height: the circle follows sin 2φ, the infinity a cosine whose phase is stretched so its tops and bottoms fall on the crossings.
-//   Strands r/4 thick (radius) and r/4 high: they just touch. From "The Woven Infinity", a paper by Timeless Prototype, December 2026
-// =============================================================================
-const WEAVE = { step: 0, now: { loops: 0, lines: 0, circle: 0, h: 0, t: .045, tilt: 0, yaw: 0 }, want: {}, still: matchMedia('(prefers-reduced-motion: reduce)'),
-  STEPS: [['Two loops', 'Each is three quarters of a circle, with the open quarter facing the middle. Call its radius r.', { loops: 1 }], ['Two straight lines', 'They carry on from the loops without a kink. That only works when the centre of each loop is √2 × r from the middle, and then the lines cross at exactly ninety degrees. There is nothing left to choose.', { loops: 1, lines: 1 }], ['One circle', 'It goes through the centres of both loops, so its own radius is √2 × r. It crosses each loop twice, and it misses the lines.', { loops: 1, lines: 1, circle: 1 }],
-    ['Over and under', 'Now the strands rise and dip. Follow either of them, and it goes over, under, over, under, all the way round, with never two of the same in a row.', { loops: 1, lines: 1, circle: 1, h: .25, tilt: 58, yaw: -20 }], ['The right thickness', 'A strand is half as thick as r, and it rises and dips by a quarter of r. That makes the strands just touch at every crossing, so it looks like one solid thing.', { loops: 1, lines: 1, circle: 1, h: .25, t: .25, tilt: 48, yaw: -20 }],
-    ['The mark', 'Straight from above, with a gap wherever a strand goes below. Mathematicians call this weave the Whitehead link. Count how often one strand winds round the other, and you get zero. Pull them apart, and you can\u2019t.', { loops: 1, lines: 1, circle: 1, h: .25, t: .25 }]],
-  shape() { const PI = Math.PI, R = Math.SQRT2, k = R / 2, A = 1.5 * PI, L = 4 + 2 * A, xi = 3 * R / 4, yi = Math.sqrt(14) / 4, f0 = Math.atan2(yi, xi), d = 3 * PI / 4 - Math.atan2(yi, xi - R), sk = [1, 2 + d, 2 + A - d, 3 + A, 4 + A + d, L - d], out = [];
-    const eight = (s) => { if (s < 2) return [-k + k * s, -k + k * s, k, k, 1, s / 2]; s -= 2; if (s < A) { const a = 3 * PI / 4 - s; return [R + Math.cos(a), Math.sin(a), Math.sin(a), -Math.cos(a), 0, s / A]; } s -= A; if (s < 2) return [k - k * s, -k + k * s, -k, k, 1, s / 2]; s -= 2; const a = PI / 4 + s; return [-R + Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 0, s / A]; };
-    const phase = (s) => { for (let j = 0; j < 5; j++) if (s >= sk[j] && s < sk[j + 1]) return [j + (s - sk[j]) / (sk[j + 1] - sk[j]), 1 / (sk[j + 1] - sk[j])]; const g = sk[0] + L - sk[5]; if (s < sk[0]) s += L; return [5 + (s - sk[5]) / g, 1 / g]; };
-    const cuts = [0, 2, 2 + A, 4 + A, L], n = [40, 170, 40, 170], ring = []; for (let c = 0; c < 4; c++) for (let i = 0; i <= n[c]; i++) { const s = Math.min(cuts[c] + (cuts[c + 1] - cuts[c]) * i / n[c] + (i ? -1e-7 : 1e-7), L - 1e-7), e = eight(s), [u, du] = phase(s); ring.push([e[0], e[1], e[2], e[3], Math.cos(PI * u), -Math.sin(PI * u) * PI * du, e[4], e[5], i === n[c]]); }
-    for (let i = 0; i <= 300; i++) { const a = i / 300 * 2 * PI; ring.push([R * Math.cos(a), R * Math.sin(a), -Math.sin(a), Math.cos(a), Math.sin(2 * a) / Math.sin(2 * f0), 2 * Math.cos(2 * a) / Math.sin(2 * f0) / R, 2, i / 300, i === 300]); }
-    const M = 24, idx = []; ring.forEach((q, i) => { for (let j = 0; j < M; j++) { out.push(...q.slice(0, 8), j / M * 2 * PI); if (!q[8]) { const a = i * M + j, b = i * M + (j + 1) % M; idx.push(a, b, a + M, b, b + M, a + M); } } }); return { v: new Float32Array(out), i: new Uint16Array(idx) }; },
-  gl() { const g = this.g = $('weave').getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true }); if (!g) return false; const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); return o; }, p = g.createProgram();
-    g.attachShader(p, sh(g.VERTEX_SHADER, `#version 300 es
-      layout(location=0) in vec4 path; layout(location=1) in vec4 rise; layout(location=2) in float turn; uniform float h, t; uniform vec2 view; uniform vec3 grown; out vec3 n; out float along; flat out int part;
-      void main() { part = int(rise.z + .5); along = rise.w - grown[part]; vec3 c = vec3(path.xy, h * rise.x), d = normalize(vec3(path.zw, h * rise.y)), a = normalize(vec3(-path.w, path.z, 0.)), b = cross(d, a); n = cos(turn) * a + sin(turn) * b; vec3 q = c + t * n;
-        mat3 V = mat3(1., 0., 0., 0., cos(view.x), sin(view.x), 0., -sin(view.x), cos(view.x)) * mat3(cos(view.y), sin(view.y), 0., -sin(view.y), cos(view.y), 0., 0., 0., 1.); n = V * n; q = V * q; gl_Position = vec4(q.x / 2.9, q.y / 2.3, -q.z / 6., 1.); }`));
-    g.attachShader(p, sh(g.FRAGMENT_SHADER, `#version 300 es
-      precision highp float; in vec3 n; in float along; flat in int part; uniform vec3 one, two; out vec4 o;
-      void main() { if (along > 0.) discard; vec3 N = normalize(n), c = part == 2 ? two : one; float l = max(dot(N, normalize(vec3(-.35, .75, .6))), 0.), s = pow(max(dot(N, normalize(vec3(-.25, .5, .85))), 0.), 40.); o = vec4(c * (.42 + .72 * l) + s * .38, 1.); }`));
-    g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p)); g.useProgram(p); const m = this.shape(); this.n = m.i.length; g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, m.v, g.STATIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, m.i, g.STATIC_DRAW);
-    [[0, 4, 0], [1, 4, 16], [2, 1, 32]].forEach(([l, k, o]) => { g.enableVertexAttribArray(l); g.vertexAttribPointer(l, k, g.FLOAT, false, 36, o); }); this.u = {}; for (const k of ['h', 't', 'view', 'grown', 'one', 'two']) this.u[k] = g.getUniformLocation(p, k); g.enable(g.DEPTH_TEST); return true; },
-  boot() { try { this.ok = this.gl(); } catch (e) { console.warn(e); this.ok = false; } const c = $('weave'); c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ok = false; this.go(this.step); }); c.addEventListener('webglcontextrestored', () => { try { this.ok = this.gl(); } catch { this.ok = false; } this.go(this.step); });
-    this.STEPS.forEach(([name], i) => { const l = el('li'), b = el('button', '', String(i + 1)); b.type = 'button'; b.setAttribute('aria-label', `Step ${i + 1}: ${name}`); b.addEventListener('click', () => this.go(i)); l.append(b); $('steps').append(l); }); $('step-next').addEventListener('click', () => this.go((this.step + 1) % this.STEPS.length)); $('tilt').addEventListener('input', (e) => { this.want.tilt = +e.target.value; this.mine = true; this.wake(); });
-    let at = null; const s = $('stage'); s.addEventListener('pointerdown', (e) => { if (e.button) return; at = [e.clientX, e.clientY]; s.setPointerCapture(e.pointerId); }); s.addEventListener('pointermove', (e) => { if (!at) return; const w = this.want, n = this.now; w.yaw = n.yaw = n.yaw + (e.clientX - at[0]) * .45; if (e.pointerType === 'mouse') w.tilt = n.tilt = clamp(n.tilt - (e.clientY - at[1]) * .4, 0, 90); at = [e.clientX, e.clientY]; this.mine = true; this.wake(); }); for (const k of ['pointerup', 'pointercancel']) s.addEventListener(k, () => { at = null; });
-    new ResizeObserver(() => this.wake()).observe(s); this.go(0); },
-  go(i) { this.step = i; const [name, text, to] = this.STEPS[i], n = this.now; n.yaw = ((n.yaw + 180) % 360 + 360) % 360 - 180; this.want = { loops: 0, lines: 0, circle: 0, h: 0, t: .045, tilt: 0, yaw: 0, ...to }; this.mine = false; [...$('steps').querySelectorAll('button')].forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); $('step-name').textContent = name; $('step-text').textContent = text; $('step-next').textContent = i === this.STEPS.length - 1 ? 'Start again' : 'Next step'; this.wake(); },
-  wake() { if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); } },
-  tick(t) { this.raf = 0; const n = this.now, w = this.want, dt = Math.min(.05, Math.max(.001, (t - this.last) / 1000)), q = this.still.matches ? 1 : 1 - Math.exp(-dt * 5); this.last = t; let busy = false; for (const k in n) { const d = w[k] - n[k]; if (Math.abs(d) < (k === 'tilt' || k === 'yaw' ? .05 : .0006)) n[k] = w[k]; else { n[k] += d * q; busy = true; } }
-    const flat = n.tilt < 1.5 && Math.abs(((n.yaw + 180) % 360 + 360) % 360 - 180) < 1.5; for (const g of document.querySelectorAll('.guide')) g.style.opacity = +g.dataset.at === this.step && flat ? 1 : 0; const mark = !this.ok || this.step === 5 && flat && n.t > .249; $('flat').style.opacity = mark ? 1 : 0; $('weave').style.opacity = mark ? 0 : 1; $('weave').style.transition = 'opacity .5s'; if (document.activeElement !== $('tilt')) $('tilt').value = Math.round(n.tilt); else if (!this.mine) $('tilt').value = Math.round(n.tilt);
-    if (this.ok) this.draw(); if (busy) this.raf = requestAnimationFrame((x) => this.tick(x)); },
-  draw() { const { g, u, now: n } = this, c = g.canvas, r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), W = Math.round(r.width * d), H = Math.round(r.height * d); if (!W) return; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } g.viewport(0, 0, W, H); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16) / 255), big = (v) => v > .998 ? 2 : v < .002 ? -1 : v;
-    g.uniform1f(u.h, n.h); g.uniform1f(u.t, n.t); g.uniform2f(u.view, -n.tilt * Math.PI / 180, n.yaw * Math.PI / 180); g.uniform3f(u.grown, big(n.loops), big(n.lines), big(n.circle)); g.uniform3fv(u.one, rgb('#3f6fd8')); g.uniform3fv(u.two, rgb('#f0ae1c')); g.drawElements(g.TRIANGLES, this.n, g.UNSIGNED_SHORT, 0); },
-};
-
-WEAVE.boot(); THEME.boot(() => MEADOW.draw()); MEADOW.boot(); document.fonts.load('800 20px Bricolage', 'KLOMPER').then(() => MEADOW.draw(), () => {});
-addEventListener('load', () => setTimeout(() => { BOOKS.load(() => MEADOW.draw()); RUN.start(); }, 1200));      // the places next door, once the page itself is there
+THEME.boot(() => STAGE.draw()); PAGE.boot(); document.fonts.load('800 20px Bricolage', 'KLOMPER').then(() => document.fonts.ready).then(() => STAGE.fit(), () => {});
 </script>
 </body>
 </html>
