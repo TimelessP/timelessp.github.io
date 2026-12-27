@@ -11,6 +11,7 @@
     "build": "node scripts/build.mjs",
     "clean": "node scripts/build.mjs --clean",
     "physics": "node scripts/take-physics.mjs",
+    "facts": "node scripts/take-facts.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "links": "node scripts/links.mjs",
     "serve": "npm run build && npx http-server dist -p 4176"

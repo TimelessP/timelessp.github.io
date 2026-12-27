@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <!--
-  Timeless Prototype's front page. One file, plus the physics it borrows from the Klomper.
+  Timeless Prototype's front page. What it shares with /walk/ is in assets/css/site.css and assets/js/.
 
   SECTION INDEX
-  §1  CSS            colours, letters, sections
-  §2  HTML           hero, Klomper, Idle Games, Ecliptix, Liminal, more work, footer
-  §3  THEME          light, dark, or as the device
-  §4  DRAWING        the machine as a drawing, on a canvas
-  §5  RUNNING IT     the worker, the sliders, when it runs and when it rests
-  §6  LOADS          where the weight goes
-  §7  CHART          forty-second walks, by swings in one turn
-  §8  WEAVE          how the woven infinity is built, in six steps
+  §1  CSS            what only this page has
+  §2  HTML           the meadow and its five places, news, Idle Games, Ecliptix, Liminal, more work, the mark, footer
+  §3  MEADOW         one place at a time: going from one to the next, and what can be done there
+  §4  WEAVE          how the woven infinity is built, in six steps
+
+  The meadow has one idea: every place shows something imagined, and one switch, the same for all, shows how it is put together.
+  Drawing: assets/js/places.js (tower, books, watch, mark), liminal.js (the watch's faces), klomper-draw.js (the ground and the machine).
 
   Rules worth knowing (more in AGENTS.md):
   · No service worker, ever: one at this address would also answer for /idlegames/, /klomper/ and every other app here.
   · Nothing is loaded from another site. The build checks that.
-  · Every number about the Klomper was measured; they come from docs/PHYSICS.md in its repo.
+  · What the structure shows is true: measured, or taken from the project itself by npm run facts.
 -->
-<html lang="en-GB">
+<html lang="en-GB" data-place="wizard">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -40,54 +39,33 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="A balloon carries a deck with a wizard on it, and walks over a meadow on cans of water">
+  <meta property="og:image:alt" content="Five things in a meadow: a wizard's tower, a balloon that walks, three novels with a black cube, a wristwatch as tall as a house, and the woven infinity cut from steel">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@TimelessP">
   <meta name="fediverse:creator" content="@timelessp@infosec.exchange">
   <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "WebSite", "name": "Timeless Prototype", "url": "https://timelessp.github.io/", "inLanguage": "en-GB", "description": "Games, tools, novels, and machines that ought not to work.", "image": "https://timelessp.github.io/assets/img/social-preview.png", "author": { "@type": "Person", "name": "Timeless Prototype", "url": "https://timelessp.github.io/", "sameAs": ["https://github.com/TimelessP", "https://infosec.exchange/@timelessp", "https://x.com/TimelessP", "https://timelessprototype.wordpress.com/"] } }</script>
   <script>try { const t = localStorage.getItem('home/theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+  <script>try { const l = ['wizard', 'klomper', 'books', 'watch', 'mark'], h = sessionStorage.getItem('home/place'), was = l.indexOf(localStorage.getItem('home/place')); document.documentElement.dataset.place = l.includes(h) ? h : l[(was + 1) % l.length]; if (sessionStorage.getItem('home/bones')) document.documentElement.dataset.bones = ''; } catch {}</script>
+  <link rel="stylesheet" href="assets/css/site.css">
 <style>
 /* =============================================================================
    §1 CSS
    ========================================================================== */
-@font-face { font-family: 'Bricolage'; src: url('assets/fonts/bricolage-grotesque-latin-standard-normal.woff2') format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
-@font-face { font-family: 'Atkinson'; src: url('assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
-:root { color-scheme: light; --air: #dcebf7; --air-low: #f3f8fc; --page: #f3f8fc; --ink: #10244f; --soft: #44557c; --delft: #1f449c; --line: #b9cce4; --card: #ffffff; --tulip: #cf3a2b; --marigold: #f0ae1c; --meadow: #8fb35e; --meadow-far: #b8cf96; --hull: #ffffff; --hull-low: #dfe9f5; --water: #6fa8e6;
-  --earth: #14295e; --earth-deep: #0e1e48; --on-earth: #eef4ff; --on-earth-soft: #b4c6ec; --earth-line: #3a529a; --pale: #9dbcf5; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --air: #0d1a3a; --air-low: #1c2f5e; --page: #0b1530; --ink: #e9f0ff; --soft: #a9b9dd; --delft: #9dbcf5; --line: #2b3f70; --card: #13224a; --tulip: #ef6a58; --marigold: #f5bd3d; --meadow: #42643f; --meadow-far: #2a4549; --hull: #d5e0f3; --hull-low: #93a7ce; --water: #6fa8e6; --earth: #14295e; --earth-deep: #0e1e48; } }
-:root[data-theme="dark"] { color-scheme: dark; --air: #0d1a3a; --air-low: #1c2f5e; --page: #0b1530; --ink: #e9f0ff; --soft: #a9b9dd; --delft: #9dbcf5; --line: #2b3f70; --card: #13224a; --tulip: #ef6a58; --marigold: #f5bd3d; --meadow: #42643f; --meadow-far: #2a4549; --hull: #d5e0f3; --hull-low: #93a7ce; --water: #6fa8e6; --earth: #14295e; --earth-deep: #0e1e48; }
-* { box-sizing: border-box; } img { max-width: 100%; height: auto; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.125rem/1.6 'Atkinson', system-ui, sans-serif; }
-::selection { background: var(--marigold); color: #10244f; }
-:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3 { font-family: 'Bricolage', system-ui, sans-serif; line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
-h2 { font-size: clamp(2.3rem, 6.2vw, 4.4rem); font-weight: 800; font-stretch: 85%; }
-h3 { font-size: 1.45rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
-p { margin: 0; text-wrap: pretty; } a { color: var(--delft); text-underline-offset: .2em; text-decoration-thickness: .08em; }
-.wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; } .lead { font-size: 1.25rem; line-height: 1.5; max-width: 36rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .55rem 1.25rem; border-radius: 999px; border: 2px solid currentColor; background: none; color: inherit; font: 600 1.06rem/1.2 'Atkinson', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
-.btn.go { background: var(--marigold); border-color: var(--marigold); color: #10244f; } .acts { display: flex; flex-wrap: wrap; gap: .75rem; }
-/* top */
-.top { position: absolute; inset: 0 0 auto; z-index: 2; } .top .wrap { display: flex; align-items: center; gap: .25rem; padding-block: .75rem; } .top a { color: var(--ink); text-decoration: none; font-weight: 600; min-height: 48px; padding-inline: .8rem; display: inline-flex; align-items: center; border-radius: 999px; }
-.top .mark { padding: 0; margin-right: auto; } .top .mark svg { width: 74px; height: 48px; fill: var(--ink); } .icon { width: 48px; height: 48px; border: 0; background: none; color: var(--ink); border-radius: 50%; cursor: pointer; display: grid; place-items: center; } .icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-/* hero: the page's own ground is what the machine walks on */
-.hero { position: relative; display: flex; flex-direction: column; background: linear-gradient(var(--air), var(--air-low)); overflow: hidden; } .hero .say { position: relative; z-index: 1; padding-top: 5.2rem; }
-h1 { font-size: clamp(3.4rem, 15.5vw, 5.4rem); font-weight: 800; font-stretch: 78%; line-height: .88; letter-spacing: -.012em; } .hero .bio { font: 600 clamp(1.4rem, 3vw, 2rem)/1.2 'Bricolage', system-ui, sans-serif; color: var(--delft); margin: 1.1rem 0 .7rem; } .hero .lead { max-width: 25rem; }
-#side { display: block; width: 100%; height: clamp(290px, 50svh, 460px); }
-@media (min-width: 900px) and (min-height: 560px) { .hero { height: clamp(520px, 80svh, 860px); justify-content: center; } .hero .say { padding: 3rem 0 6rem; } .hero .say > * { max-width: 41%; } h1 { font-size: clamp(4.6rem, 9.4vw, 8.6rem); } #side { position: absolute; inset: 0; height: 100%; } }
-/* the earth under it */
-.earth { background: var(--earth); color: var(--on-earth); } .earth a:not(.btn) { color: var(--marigold); } .panel { display: grid; gap: .6rem 2rem; padding-block: 1rem 1.4rem; align-items: center; } .panel .row { display: flex; gap: .75rem; align-items: center; } .panel .now { font: 700 1.3rem/1.2 'Bricolage', system-ui, sans-serif; font-variant-numeric: tabular-nums; min-height: 2.4em; display: flex; align-items: center; }
-.earth .icon { background: var(--marigold); color: #10244f; flex: none; } .earth .icon svg { fill: currentColor; stroke: none; } .slide { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; } .slide output { font-weight: 700; font-variant-numeric: tabular-nums; }
-.slide input { grid-column: 1 / -1; width: 100%; height: 48px; margin: 0; background: none; appearance: none; cursor: pointer; touch-action: pan-y; } .slide input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--earth-line); } .slide input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--earth-line); } .slide input::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; background: var(--marigold); border: 0; } .slide input::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: var(--marigold); border: 0; }
-.check { display: inline-flex; align-items: center; gap: .7rem; min-height: 48px; cursor: pointer; } .check input { width: 26px; height: 26px; accent-color: var(--marigold); margin: 0; }
-@media (min-width: 900px) { .panel { grid-template-columns: 17rem repeat(3, 1fr); } }
-.about { padding-block: clamp(3rem, 8vw, 6rem); display: grid; gap: clamp(3rem, 7vw, 5.5rem); } .two { display: grid; gap: 1.8rem clamp(2rem, 6vw, 5rem); align-items: start; } .two > * { min-width: 0; } .stack { display: grid; gap: 1.1rem; justify-items: start; } @media (min-width: 900px) { .two { grid-template-columns: 5fr 7fr; } .two.flip { grid-template-columns: 7fr 5fr; } .two.flip > :first-child { order: 2; } }
-.rule { font: 600 clamp(1.5rem, 3.4vw, 2.3rem)/1.2 'Bricolage', system-ui, sans-serif; font-stretch: 88%; color: var(--marigold); }
-.earth h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); } .loads { width: 100%; display: grid; gap: .15rem; } .loads div { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding-bottom: .55rem; } .loads b { font-variant-numeric: tabular-nums; } .loads .bar { grid-column: 1 / -1; display: block; height: 14px; position: relative; background: linear-gradient(var(--earth-line), var(--earth-line)) var(--zero) 0 / 2px 100% no-repeat; } .loads i { position: absolute; top: 0; bottom: 0; background: var(--pale); border-radius: 2px; } .loads i.up { background: var(--on-earth); } .loads i.down { background: var(--marigold); }
-.note { color: var(--on-earth-soft); font-size: 1rem; } #chart { width: 100%; display: block; overflow: visible; font: 400 15px 'Atkinson', system-ui, sans-serif; } #chart text { fill: var(--on-earth-soft); } #chart .strong { fill: var(--on-earth); font-weight: 700; } .tip { min-height: 3.2em; }
-table { border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { padding: .3rem .7rem .3rem 0; text-align: right; } th:first-child { text-align: left; } summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; } .scroll { overflow-x: auto; }
-.tests { display: grid; gap: 1.6rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); padding: 0; margin: .6rem 0 0; list-style: none; width: 100%; } .tests h3 { margin-bottom: .4rem; }
+/* the meadow. All places take the same room, so nothing moves when the next one comes */
+.turns { display: grid; align-items: start; } .turns > * { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; } [data-place="wizard"] .p-wizard, [data-place="klomper"] .p-klomper, [data-place="books"] .p-books, [data-place="watch"] .p-watch, [data-place="mark"] .p-mark { visibility: visible; opacity: 1; transition: opacity .35s; }
+.places { display: flex; gap: .25rem; margin: .9rem 0 .8rem; } .places button { width: 52px; height: 48px; border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; } .places svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .places .solid { fill: currentColor; stroke: none; width: 34px; } .places [aria-selected="true"] { background: var(--ink); color: var(--air-low); }
+.tale { display: grid; gap: .6rem; justify-items: start; align-content: start; } .tale h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; } .tale p { max-width: 27rem; } .tale .acts { margin-top: .3rem; } #side { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } #side.held { cursor: grabbing; } #side.over { cursor: pointer; }
+.what > * { display: grid; } .what p { grid-area: 1 / 1; font: 600 1.45rem/1.25 'Bricolage', system-ui, sans-serif; color: var(--marigold); } .what .bones { color: var(--on-earth); font-size: 1.25rem; } html:not([data-bones]) .bones, [data-bones] .dream { visibility: hidden; }
+.hero .btn:not(.go) { background: var(--air-low); }
+/* on a phone, or whenever there is no room for two columns: the place first, and what it is below, on the earth */
+@media (max-width: 899px), (max-height: 559px) { .hero .say { display: contents; } .hero .say > * { width: min(100% - 2.5rem, 76rem); margin-inline: auto; } .hero h1 { padding-top: 5.2rem; } .hero .places { margin-block: .7rem 0; position: relative; z-index: 1; } #side { order: 1; } .hero .say > .turns { order: 2; width: 100%; background: var(--earth); color: var(--on-earth); padding: .6rem max(1.25rem, (100% - 76rem) / 2) .8rem; } .hero .tale .btn:not(.go) { background: none; } }
+/* a phone lying down: name and places on the left, and the meadow behind them */
+@media (max-height: 559px) and (min-width: 640px) { .hero { display: grid; grid-template-rows: auto auto 1fr auto; } .hero > *, .hero .say > * { grid-column: 1; } #side { grid-row: 1 / 4; align-self: end; height: max(330px, 92svh); max-height: 420px; --wide: 1; } .hero h1 { grid-row: 1; padding-top: 4.4rem; font-size: clamp(3rem, 8vw, 4.4rem); max-width: none; } .hero h1, .hero .bio, .hero .places { justify-self: center; z-index: 1; pointer-events: none; } .hero .places button { pointer-events: auto; } .hero .bio { grid-row: 2; } .hero .places { grid-row: 3; align-self: start; } .hero .say > .turns { grid-row: 4; } }
+.meadow .now { min-height: 48px; font-size: 1.15rem; } .hands > * { display: grid; gap: .7rem; } .meadow .slide { width: 100%; }
+.panel.meadow { gap: 1rem clamp(2rem, 6vw, 5rem); padding-block: 1.1rem 1.6rem; align-items: start; }
+@media (min-width: 900px) { .panel.meadow { grid-template-columns: 1fr 1fr; } } @media (min-width: 900px) and (min-height: 560px) { h1 { font-size: clamp(4.2rem, 8vw, 7rem); } .hero { height: clamp(600px, 80svh, 860px); } .hero .say { padding: 3.6rem 0 4.4rem; pointer-events: none; } .hero .say > * { pointer-events: auto; } .hero .bio { margin: .8rem 0 0; } }
+@media (max-width: 360px) { .top a[href="#lately"] { display: none; } }
+@media (hover: hover) { .hero .btn:not(.go):hover { background: color-mix(in srgb, currentColor 14%, var(--air-low)); } .places button:not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--ink) 12%, transparent); } } @media (prefers-reduced-motion: reduce) { .turns > * { transition: none !important; } }
 /* news */
 .late { display: grid; gap: 1.5rem clamp(2rem, 6vw, 5rem); padding-bottom: 0; } .late ul { list-style: none; margin: 0; padding: 0; width: 100%; } .late li { display: grid; border-bottom: 2px solid var(--line); padding-block: .5rem; } .late time { color: var(--soft); font-size: 1rem; } .late li a { font: 600 1.3rem/1.3 'Bricolage', system-ui, sans-serif; min-height: 48px; display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; } @media (min-width: 640px) { .late li { grid-template-columns: 12rem 1fr; align-items: center; } .late li a { min-height: 48px; } } @media (min-width: 900px) { .late { grid-template-columns: 5fr 7fr; } } @media (hover: hover) { .late li a:hover { text-decoration: underline; } }
 /* games */
@@ -107,10 +85,7 @@ blockquote { margin: 0; font: 500 clamp(1.35rem, 2.6vw, 1.8rem)/1.35 'Bricolage'
 .steps { display: flex; gap: .4rem; padding: 0; margin: 0; list-style: none; } .steps button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--line); background: none; color: inherit; font: 700 1.1rem 'Atkinson', system-ui, sans-serif; cursor: pointer; } .steps [aria-current] { background: var(--ink); border-color: var(--ink); color: var(--page); } .told { min-height: 13.5rem; } .told p { margin-top: .5rem; } .tilt { width: 100%; max-width: 26rem; } .tilt input { accent-color: var(--delft); width: 100%; height: 48px; margin: 0; display: block; } @media (max-width: 420px) { .steps { gap: .2rem; } .steps button { width: 46px; } } @media (min-width: 900px) { .told { min-height: 12rem; } }
 @media (max-width: 899px) { .build { gap: 1.1rem; } .build > .stack:first-child { display: contents; } .build > .stack:last-child { order: 1; } .steps, .told, #step-next { order: 2; justify-self: start; } .told { min-height: 11.5rem; } }
 @media (hover: hover) { .steps button:not([aria-current]):hover { border-color: var(--ink); } }
-footer { background: var(--earth-deep); color: var(--on-earth); padding-block: clamp(3rem, 7vw, 5rem) 2rem; } footer .mark { width: min(100%, 22rem); height: auto; fill: var(--on-earth); display: block; } footer a { color: var(--on-earth); } footer ul { list-style: none; margin: 0; padding: 0; } footer li a { display: inline-flex; min-height: 48px; align-items: center; font-weight: 600; } footer .end { margin-top: 2.5rem; color: var(--on-earth-soft); font-size: 1rem; }
-@media (hover: hover) { .top a:hover, .top .icon:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); } a:not(.btn):hover { text-decoration-thickness: .16em; } .btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); } .btn.go:hover, .earth .icon:hover { background: #ffc94d; border-color: #ffc94d; } .games a:hover h3 { text-decoration: underline; text-underline-offset: .2em; } .games a:hover img { outline: 4px solid var(--marigold); } }
-@media (max-width: 360px) { .top a[href="#klomper"] { display: none; } } @media (max-width: 520px) { .top a:not(.mark) { padding-inline: .5rem; } .top .mark svg { width: 62px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (hover: hover) { .games a:hover h3 { text-decoration: underline; text-underline-offset: .2em; } .games a:hover img { outline: 4px solid var(--marigold); } }
 </style>
 </head>
 <body>
@@ -119,7 +94,7 @@ footer { background: var(--earth-deep); color: var(--on-earth); padding-block: c
      ========================================================================= -->
 <header class="top"><nav class="wrap" aria-label="This page">
   <a class="mark" href="#top" aria-label="Timeless Prototype, top of the page"><svg viewBox="-2.8 -1.8 5.6 3.6" aria-hidden="true"><use href="#woven"/></svg></a>
-  <a href="#klomper">Klomper</a><a href="#games">Games</a><a href="#books">Books</a>
+  <a href="#lately">News</a><a href="#games">Games</a><a href="#books">Books</a>
   <button class="icon" id="theme" type="button"></button>
 </nav></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="woven" d="M0.54 -0.894A1.25 1.25 0 0 0 0.53 -0.884L-0.884 0.53A0.75 0.75 0 0 1 -0.894 0.54A1.044 1.044 0 0 0 -0.54 0.894A1.25 1.25 0 0 0 -0.53 0.884L0.884 -0.53A0.75 0.75 0 0 1 0.894 -0.54A1.044 1.044 0 0 0 0.54 -0.894ZM1.28 -1.243A1.25 1.25 0 1 1 0.53 0.884L0.085 0.438L0.438 0.085L0.884 0.53A0.75 0.75 0 1 0 1.634 -0.717A1.784 1.784 0 0 0 1.28 -1.243ZM-1.28 1.243A1.25 1.25 0 1 1 -0.53 -0.884L-0.085 -0.438L-0.438 -0.085L-0.884 -0.53A0.75 0.75 0 1 0 -1.634 0.717A1.784 1.784 0 0 0 -1.28 1.243ZM1.546 0.616A1.664 1.664 0 0 0 -1.023 -1.313A1.37 1.37 0 0 1 -0.523 -1.04A1.164 1.164 0 0 1 1.046 0.511A0.63 0.63 0 0 0 1.546 0.616ZM-1.546 -0.616A1.664 1.664 0 0 0 1.023 1.313A1.37 1.37 0 0 1 0.523 1.04A1.164 1.164 0 0 1 -1.046 -0.511A0.63 0.63 0 0 0 -1.546 -0.616Z"/></svg>
@@ -128,37 +103,33 @@ footer { background: var(--earth-deep); color: var(--on-earth); padding-block: c
     <div class="wrap say">
       <h1>Timeless Prototype</h1>
       <p class="bio">Code and wonder!</p>
-      <p class="lead">Games, tools, novels, and machines that ought not to work. This one does. It is a balloon that walks, and it is walking by real physics, right now.</p>
+      <div class="places" role="tablist" aria-label="Five places in the meadow"><button type="button" role="tab" id="t-wizard" data-go="wizard" aria-controls="tale-wizard" aria-label="A Wizard's Home" title="A Wizard's Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V10h10v11M4.5 10L12 2.5 19.5 10zM10.5 21v-4.5h3V21M12 12.5v1"/></svg></button><button type="button" role="tab" id="t-klomper" data-go="klomper" aria-controls="tale-klomper" aria-label="The Klomper" title="The Klomper"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7.5" rx="9.5" ry="5.5"/><path d="M6.5 12.2V15h11v-2.8M8 15l-1.5 6M12 15v6M16 15l1.5 6"/></svg></button><button type="button" role="tab" id="t-books" data-go="books" aria-controls="tale-books" aria-label="Ecliptix" title="Ecliptix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 4.5 6 4.2 3 5v14c3-.8 6.500-.5 9 1.500 2.500-2 6-2.300 9-1.500V5c-3-.8-6.500-.5-9 1.500zM12 6.500v14"/></svg></button><button type="button" role="tab" id="t-watch" data-go="watch" aria-controls="tale-watch" aria-label="Liminal" title="Liminal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6.500" width="12" height="11" rx="2"/><path d="M8.500 6.500L9 2h6l.5 4.500M8.500 17.500L9 22h6l.5-4.500M12 9.500V12l2 1"/></svg></button><button type="button" role="tab" id="t-mark" data-go="mark" aria-controls="tale-mark" aria-label="The woven infinity" title="The woven infinity"><svg class="solid" viewBox="-2.8 -1.8 5.6 3.6" aria-hidden="true"><use href="#woven"/></svg></button></div>
+      <div class="turns">
+        <section class="tale p-wizard" id="tale-wizard" role="tabpanel" aria-labelledby="t-wizard"><h2>A Wizard's Home</h2><p>A cosy tower in an endless countryside. You learn a spell by watching somebody work, and you cast it in words of your own. One of more than sixty Idle Games.</p><div class="acts"><a class="btn go" href="/idlegames/wizards-home.html">Play it</a><a class="btn" href="#games">More games</a></div></section>
+        <section class="tale p-klomper" id="tale-klomper" role="tabpanel" aria-labelledby="t-klomper"><h2>The Klomper</h2><p>A balloon that walks on cans of water. Nobody animated this: it walks by real physics, and it does so right now.</p><div class="acts"><a class="btn go" href="/klomper/">Drive it in 3D</a><a class="btn" href="/walk/">How can it walk?</a></div></section>
+        <section class="tale p-books" id="tale-books" role="tabpanel" aria-labelledby="t-books"><h2>Ecliptix</h2><p>Three science fiction novels about Timeless Prototype and the sentient cube they share their life with. Written by a human and an AI together, and free to read.</p><div class="acts"><a class="btn go" href="#books">Choose a book</a></div></section>
+        <section class="tale p-watch" id="tale-watch" role="tabpanel" aria-labelledby="t-watch"><h2>Liminal</h2><p>Calm, legible firmware for the Watchy, an open <span style="white-space:nowrap">e-paper</span> wristwatch. This one is rather large, and it shows your own time.</p><div class="acts"><a class="btn go" href="https://github.com/TimelessP/watchyliminal">Put it on your Watchy</a><a class="btn" href="#liminal">All six faces</a></div></section>
+        <section class="tale p-mark" id="tale-mark" role="tabpanel" aria-labelledby="t-mark"><h2>The woven infinity</h2><p>The mark of Timeless Prototype since 1999. An infinity and a circle, over and under by turns.</p><div class="acts"><a class="btn go" href="#mark">Build it in six steps</a></div></section>
+      </div>
     </div>
-    <canvas id="side" role="img" aria-label="A drawing of the Klomper from the side: a balloon carries a deck with a wizard on it, and cans of water hang on ropes from the wheels along its rail. It walks over a meadow."></canvas>
+    <canvas id="side" role="img"></canvas>
   </div>
-
-  <section class="earth" id="klomper" aria-labelledby="k-title">
-    <div class="wrap panel">
-      <div><div class="row"><button class="icon" id="play" type="button"></button><p class="now" id="now">Setting it down on the grass</p></div>
-      <label class="check"><input type="checkbox" id="forces"><span>Show the forces</span></label></div>
-      <label class="slide"><span>Pace</span><output id="o-pace"></output><input id="s-pace" type="range" min="4" max="14" step="1" value="8"></label>
-      <label class="slide"><span>Helium</span><output id="o-helium"></output><input id="s-helium" type="range" min="80" max="120" step="5" value="100"></label>
-      <label class="slide"><span>Ropes</span><output id="o-rope"></output><input id="s-rope" type="range" min="2.5" max="6" step="0.1" value="4.3"></label>
-    </div>
-    <div class="wrap about">
-      <div class="two">
-        <div class="stack"><h2 id="k-title">Can a balloon walk?</h2><p>The Klomper is an idea by Timeless Prototype. A balloon carries a deck. Eight wheels stand along its rails, and from the rim of each hangs a rope with a can of water. Those are the feet.</p></div>
-        <div class="stack"><p class="rule">Nothing moves unless something pushes it, and whatever pushes is pushed back just as hard.</p><p>That was the one rule of the simulation. Under it, the answer turned out to be yes. A can on the grass holds the end of its rope while the rim above rolls on, so every rope works like a spoke. The Klomper is a wheel that has lost its rim.</p>
-          <div class="acts"><a class="btn go" href="/klomper/">Drive it in 3D</a><a class="btn" href="https://github.com/TimelessP/klomper/blob/main/docs/PHYSICS.md">Read the physics</a></div></div>
+  <div class="earth"><div class="wrap panel meadow">
+      <div class="stack"><div class="turns what" style="width:100%">
+          <div class="p-wizard"><p class="dream">What if magic were useful, and you had to find your own words for it?</p><p class="bones">The tower of the game by its own measures, cut open. Fourteen steps go from the hall up to the study.</p></div>
+          <div class="p-klomper"><p class="dream">What if a wheel lost its rim, and walked on the spokes?</p><p class="bones">The arrows are forces. Helium lifts, the machine weighs it down, and the grass carries what is left.</p></div>
+          <div class="p-books"><p class="dream" id="book-if"></p><p class="bones">Eight chapters in each of the three, drawn as long as they are. The longest has 4,180 words.</p></div>
+          <div class="p-watch"><p class="dream">What if a watch kept quiet? This one sleeps between the minutes.</p><p class="bones">Every letter is a few strokes along a skeleton, so all sizes share one design. Nothing comes closer to the edge than 8 dots.</p></div>
+          <div class="p-mark"><p class="dream">What if an infinity went through a circle, and neither of them could leave?</p><p class="bones">The loops stand √2 × r from the middle, and that is why their lines cross at exactly 90°. The circle goes through both centres.</p></div>
+        </div><label class="check"><input type="checkbox" id="bones"><span>Show the structure</span></label></div>
+      <div class="turns hands">
+          <div class="p-wizard" role="group" aria-label="A Wizard's Home"><div class="row"><button class="icon" type="button" data-play="wizard"></button><p class="now" data-now="wizard" aria-live="polite"></p></div><div class="pick"><button class="btn" type="button" data-spell="door">The Doorway</button><button class="btn" type="button" data-spell="shear">The Shearing</button><button class="btn" type="button" data-spell="wisp">The Small Light</button></div></div>
+          <div class="p-klomper" role="group" aria-label="The Klomper"><div class="row"><button class="icon" id="play" type="button"></button><p class="now" id="now">Setting it down on the grass</p></div><label class="slide" data-dial="pace"><span>Hurry it, and see where it goes</span><output></output><input type="range" min="4" max="14" step="1" value="8"></label></div>
+          <div class="p-books" role="group" aria-label="Ecliptix"><div class="row"><button class="icon" type="button" data-play="books"></button><p class="now" data-now="books" aria-live="polite"></p></div><div class="pick"><button class="btn" type="button" data-book="0">Ecliptix</button><button class="btn" type="button" data-book="1">The Shape of Now</button><button class="btn" type="button" data-book="2">Same Number Twice</button></div></div>
+          <div class="p-watch" role="group" aria-label="Liminal"><p class="now" data-now="watch" aria-live="polite"></p><div class="pick"><button class="btn" type="button" data-face="time">Time</button><button class="btn" type="button" data-face="calendar">Calendar</button><button class="btn" type="button" data-face="world">World</button><button class="btn" type="button" id="night">Dark</button></div></div>
+          <div class="p-mark" role="group" aria-label="The woven infinity"><div class="row"><button class="icon" type="button" data-play="mark"></button><p class="now" data-now="mark"></p></div><label class="slide"><span>Turn it</span><output id="o-turn"></output><input id="turn" type="range" min="-180" max="180" step="1"></label></div>
       </div>
-      <div class="two">
-        <div class="stack"><h2>Follow the load</h2><p>Helium lifts, and everything else takes its share. What is left over helps to carry the feet, and the rest of their weight stands on the meadow. For the whole machine with a wizard aboard, that is about as much as one person.</p><p>It has to be just about that much. With too little helium the feet drag. With too much, nothing presses on the grass, and friction needs something to press.</p><p class="note">These are live. Move the helium slider at the top and watch the last two bars.</p></div>
-        <div class="loads" id="loads"></div>
-      </div>
-      <div class="two flip">
-        <div class="stack"><h2>Hurry it, and it walks backwards</h2><p>Each dot is a walk of forty seconds, with another rope or another pace. Neither of the two decides the direction. What does is how often a foot could swing there and back while its wheel turns once.</p><p>Below 1.3 swings it goes backwards, above 1.4 forwards, for every rope we tried. A foot is a pendulum, and it won't be hurried.</p><p class="note">The ring is the machine above, with the wizard steering. Try a pace of 12, then shorten the ropes to 2.5 m. Close to the limit it can't always make up its mind.</p></div>
-        <div style="width:100%"><svg id="chart" viewBox="0 0 640 430" role="img" aria-label="Speed against swings in one wheel turn, for twenty walks. All walks below 1.3 swings go backwards, all above 1.4 go forwards."></svg><p class="tip note" id="tip"></p><details><summary>The same walks as a table</summary><div class="scroll" id="table"></div></details></div>
-      </div>
-      <div class="stack"><h2>Is it honest?</h2><p>Nobody knows how a walking balloon ought to behave, so we tested its parts on questions that do have answers.</p>
-        <ul class="tests"><li><h3>A foot on its rope</h3><p>Swings there and back in 4.35 seconds. The formula says 4.30.</p></li><li><h3>A can thrown along the grass</h3><p>Slides 0.74 metres. The formula says 0.76.</p></li><li><h3>Everybody cranking and jumping in empty space</h3><p>The machine goes nowhere. Its momentum stays at zero.</p></li><li><h3>What it leaves out</h3><p>In here the ropes can't tangle. Real ones would, and that may be the hardest part of building one.</p></li></ul></div>
-    </div>
-  </section>
+  </div></div>
 
   <section class="air wrap late" id="lately" aria-labelledby="n-title">
     <h2 id="n-title">Lately</h2>
@@ -204,6 +175,7 @@ footer { background: var(--earth-deep); color: var(--on-earth); padding-block: c
   <section class="air wrap" id="more" aria-labelledby="m-title">
     <div class="head"><h2 id="m-title">Also on the workbench</h2></div>
     <ul class="works">
+      <li><h3>The Klomper</h3><p>A balloon that walks on eight cans of water. In its simulation, nothing moves unless something pushes it.</p><a href="/klomper/">Drive it in 3D</a> &nbsp; <a href="/walk/">See how it can walk</a></li>
       <li><h3>Procedural Cup Final</h3><p>A football match that has never been played before, with live commentary.</p><a href="/soccer/">Watch the match</a></li>
       <li><h3>Fantasy Computers</h3><p>Three machines that never existed, with switches you can flip. One of them has 16 bytes of memory.</p><a href="/fantasycomputers/">Switch one on</a></li>
       <li><h3>webamp deluxe</h3><p>A music player for your own files, which stay in your own browser.</p><a href="/webamp/">Play some music</a></li>
@@ -240,97 +212,49 @@ footer { background: var(--earth-deep); color: var(--on-earth); padding-block: c
 </div></footer>
 
 <script type="module">
-const $ = (id) => document.getElementById(id), root = document.documentElement, clamp = (v, a, b) => v < a ? a : v > b ? b : v, SVG = (tag, at, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; return e; }, el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-const STORE = { get: (k) => { try { return localStorage.getItem(`home/${k}`); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(`home/${k}`) : localStorage.setItem(`home/${k}`, v); } catch {} } };
+import { $, root, clamp, el, still, STORE, HERE, THEME, fit, playing } from './assets/js/site.js';
+import { meadow, klomper, bumps } from './assets/js/klomper-draw.js';
+import { RUN } from './assets/js/klomper-run.js';
+import { TOWER, BOOKS, WATCH, MARK } from './assets/js/places.js';
+const all = (q) => [...document.querySelectorAll(q)];
 
 // =============================================================================
-// §3 THEME
+// §3 MEADOW  -  five places on a ring, one at a time. `at` is where we look, in places; `to` is where we are going. Both may grow
+//   for ever, so the way round is always the short one. It only draws while something moves and somebody can see it
 // =============================================================================
-const THEME = { at: ['auto', 'light', 'dark'], says: { auto: 'as your device', light: 'light', dark: 'dark' }, icon: { auto: '<path d="M4 5h16v11H4zM9 20h6"/>', light: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>', dark: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>' }, ink: {},
-  now: root.dataset.theme || 'auto', show() { const b = $('theme'); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${this.icon[this.now]}</svg>`; b.setAttribute('aria-label', `Colours: ${this.says[this.now]}`); b.title = `Colours: ${this.says[this.now]}`; if (this.now === 'auto') delete root.dataset.theme; else root.dataset.theme = this.now; const s = getComputedStyle(root); for (const k of ['air', 'ink', 'soft', 'delft', 'tulip', 'marigold', 'meadow', 'meadow-far', 'hull', 'hull-low', 'water', 'earth', 'on-earth', 'on-earth-soft', 'earth-line', 'card']) this.ink[k] = s.getPropertyValue(`--${k}`).trim(); document.querySelector('meta[name=theme-color]').content = this.ink.air; DRAW.again(); } };
+const MEADOW = { cv: $('side'), at: 0, to: 0, bones: 0, seen: true, last: 0,
+  LIST: [{ id: 'wizard', it: TOWER, says: 'A round stone tower with a thatched roof on a meadow. A wizard stands beside it, and three sheep graze.' }, { id: 'klomper', says: 'The Klomper from the side: a balloon carries a deck with a wizard on it, and cans of water hang on ropes from the wheels along its rail. It walks over the meadow.' }, { id: 'books', it: BOOKS, says: 'Three novels as tall as houses stand on the meadow, and beside them a black cube that steams a little.' }, { id: 'watch', it: WATCH, says: 'A wristwatch as tall as a house stands on the meadow. It shows your own time.' }, { id: 'mark', it: MARK, says: 'The woven infinity, cut from steel plate, turns on a post in the meadow.' }],
+  get i() { return ((Math.round(this.to) % 5) + 5) % 5; }, get here() { return this.LIST[this.i]; }, wrap: (d) => ((d + 2.5) % 5 + 5) % 5 - 2.5,
+  boot() { const i = Math.max(0, this.LIST.findIndex((p) => p.id === root.dataset.place)); this.at = this.to = i; for (const b of all('[data-go]')) b.addEventListener('click', () => this.go(b.dataset.go));
+    $('hero').querySelector('.places').addEventListener('keydown', (e) => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], n = e.key === 'Home' ? 0 : e.key === 'End' ? 4 : s ? (this.i + s + 5) % 5 : -1; if (n < 0) return; e.preventDefault(); this.go(this.LIST[n].id); $(`t-${this.LIST[n].id}`).focus(); });
+    for (const { id, it } of this.LIST) { const b = document.querySelector(`[data-play="${id}"]`); if (!b) continue; it.on = !still.matches; b.addEventListener('click', () => { it.on = !it.on; this.tell(); this.wake(); }); }
+    for (const b of all('[data-spell]')) b.addEventListener('click', () => this.act(b.dataset.spell)); for (const b of all('[data-book]')) b.addEventListener('click', () => this.act(+b.dataset.book)); for (const b of all('[data-face]')) b.addEventListener('click', () => this.act(b.dataset.face)); $('night').addEventListener('click', () => { WATCH.dark = !WATCH.dark; this.tell(); this.wake(); }); $('turn').addEventListener('input', (e) => { MARK.on = MARK.home = false; MARK.yaw = +e.target.value; this.tell(); this.wake(); });
+    const x = $('bones'); x.checked = 'bones' in root.dataset; this.bones = +x.checked; x.addEventListener('change', () => { if (x.checked) root.dataset.bones = ''; else delete root.dataset.bones; HERE.set('bones', x.checked ? '1' : null); if (x.checked) { this.wind = MARK.on; MARK.home = true; MARK.on = false; } else if (this.wind) MARK.on = !(this.wind = MARK.home = false); this.tell(); this.wake(); }); if (x.checked) MARK.yaw = 0, MARK.on = false;
+    new IntersectionObserver((l) => { this.seen = l.at(-1).isIntersecting; this.wake(); RUN.wake(); }).observe($('hero')); document.addEventListener('visibilitychange', () => this.wake()); new ResizeObserver(() => { this.size = fit(this.cv); this.draw(); }).observe(this.cv); this.size = fit(this.cv); this.hold();
+    RUN.boot(() => this.seen && this.here.id === 'klomper', () => { if (!this.raf) this.draw(); }); this.arrive(); },
+  go(id) { const n = this.LIST.findIndex((p) => p.id === id), d = this.wrap(n - this.i); if (!d) return; this.to = Math.round(this.to) + d; if (still.matches) this.at = this.to; root.dataset.place = id; this.arrive(); },
+  /** everything on the page that knows where we are */
+  arrive() { const { id, says } = this.here; root.dataset.place = id; for (const b of all('[data-go]')) { const on = b.dataset.go === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; } this.cv.setAttribute('aria-label', says); HERE.set('place', id); STORE.set('place', id); if (id === 'books') BOOKS.load(() => this.draw()); this.tell(); this.wake(); RUN.wake(); if (id === 'klomper') RUN.start(); },
+  /** a spell, a book or a face, chosen by its button or on the drawing */
+  act(what) { const { id } = this.here; if (id === 'wizard') TOWER.say(what); if (id === 'books') BOOKS.pick = what; if (id === 'watch') WATCH.face = what; if (still.matches) for (let n = 0; n < 90; n++) this.here.it.step(.05); this.tell(); this.wake(); },
+  IF: ['What if the world were a simulation, and somebody proved it by accident?', 'What if there were a record of every moment that ever was?', 'What if a number were safe used once, and fatal used twice?'],
+  tell() { for (const { id, it } of this.LIST) { const n = document.querySelector(`[data-now="${id}"]`); if (n && n.textContent !== it.now()) n.textContent = it.now(); const p = document.querySelector(`[data-play="${id}"]`); if (p) playing(p, it.on, { wizard: 'the smoke and the sheep', books: 'the steam', mark: 'the turning' }[id]); } const press = (q, f) => { for (const b of all(q)) b.setAttribute('aria-pressed', f(b.dataset)); }; press('[data-spell]', (d) => TOWER.want[d.spell]); press('[data-book]', (d) => +d.book === BOOKS.pick); press('[data-face]', (d) => d.face === WATCH.face); press('#night', () => WATCH.dark); $('book-if').textContent = this.IF[BOOKS.pick]; this.turned(); },
+  turned() { const y = Math.round(this.wrapped(MARK.yaw)), t = `${y}°`.replace('-', '\u2212'); if (document.activeElement !== $('turn') || MARK.on || MARK.home) $('turn').value = y; $('o-turn').textContent = t; document.querySelector('[data-now="mark"]').textContent = MARK.on ? 'The wind turns it' : 'Standing still'; }, wrapped: (a) => ((a + 180) % 360 + 360) % 360 - 180,
+  /** drag or swipe the meadow to the next place, or tap on something that stands there */
+  hold() { const c = this.cv; let d = null; const spot = (e) => { const r = c.getBoundingClientRect(), v = this.view(); return this.here.it?.tap((e.clientX - r.left - v.X0) / v.k, (v.Y0 - e.clientY + r.top) / v.k) ?? null; };
+    c.addEventListener('pointerdown', (e) => { if (e.button || d) return; d = { id: e.pointerId, x: e.clientX, from: this.at, t: e.timeStamp, far: false }; c.setPointerCapture(e.pointerId); }); c.addEventListener('pointermove', (e) => { if (!d) { if (e.pointerType === 'mouse') c.classList.toggle('over', spot(e) !== null); return; } if (e.pointerId !== d.id) return; const x = e.clientX - d.x; if (!d.far && Math.abs(x) > 9) { d.far = true; c.classList.add('held'); } if (d.far) { this.held = true; this.at = d.from - x / this.view().span; this.wake(); } });
+    const end = (e, ok) => { if (!d || e.pointerId !== d.id) return; const x = e.clientX - d.x, fast = Math.abs(x) / Math.max(1, e.timeStamp - d.t) > .35, far = d.far; d = null; this.held = false; c.classList.remove('held'); if (far) { if (ok && (fast || Math.abs(x) > this.view().span * .22)) this.go(this.LIST[(this.i + (x < 0 ? 1 : 4)) % 5].id); this.wake(); } else if (ok) { const s = spot(e); if (s !== null) this.act(s); } }; c.addEventListener('pointerup', (e) => end(e, true)); c.addEventListener('pointercancel', (e) => end(e, false)); },
+  view() { const { W, H } = this.size, wide = !!getComputedStyle(this.cv).getPropertyValue('--wide'), k = Math.min((H - 46 - (wide ? 56 : 8)) / 16.4, W / (wide ? 22 : 13.4)), X0 = W * (wide ? .7 : .5); return { W, H, k, X0, Y0: H - 46, span: X0 + 9 * k }; },
+  draw() { if (!this.size?.W) return; const v = this.view(), { d } = this.size, g = this.cv.getContext('2d'), F = RUN.F, C = THEME.ink; Object.assign(v, { C, d, dark: THEME.dark() }); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, v.W, v.H); const base = g.getTransform(), off = this.LIST.map((_, i) => this.wrap(i - this.at)), kx = off[1] * v.span / v.k, near = clamp(1.6 - Math.abs(off[1]) * 2, 0, 1), land = F && Math.abs(off[1]) < 1.6 ? bumps(F) : () => 0;
+    meadow(g, { ...v, D: this.at * v.span / v.k + (F ? F.dist : 0), land: (s) => land(s - kx), pegs: F && near ? { at: F.dist - kx, alpha: near } : null });
+    this.LIST.forEach(({ id, it }, i) => { const X0 = v.X0 + off[i] * v.span; if (X0 < -9 * v.k || X0 > v.W + 9 * v.k) return; g.save(); if (it) { g.translate(X0, v.Y0); g.scale(v.k, v.k); it.draw(g, { ...v, base, still: off[i] === 0 }, this.bones); } else if (F) klomper(g, F, { ...v, X0, forces: this.bones > .5 }); g.restore(); }); },
+  awake() { return this.seen && !document.hidden; }, wake() { clearTimeout(this.minute); if (this.awake() && !this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); } },
+  tick(t) { this.raf = 0; if (!this.awake()) return; const it = this.here.it, dt = clamp((t - this.last) / 1000, 0, .05), again = () => { this.raf = requestAnimationFrame((q) => this.tick(q)); }, want = $('bones').checked ? 1 : 0, busy = this.held || this.at !== this.to || this.bones !== want || this.kick;
+    if (!busy && t - this.last < 31) return again(); this.last = t; const q = still.matches ? 1 : 1 - Math.exp(-dt * 6); if (!this.held) this.at = Math.abs(this.to - this.at) < .0015 ? this.to : this.at + (this.to - this.at) * q; this.bones = Math.abs(want - this.bones) < .01 ? want : this.bones + (want - this.bones) * (still.matches ? 1 : 1 - Math.exp(-dt * 8));
+    this.kick = it ? it.step(dt) : false; if (it === MARK) this.turned(); this.draw(); if (this.held || this.at !== this.to || this.bones !== want || this.kick || (it && it !== WATCH && it.on)) again(); else if (it === WATCH) this.minute = setTimeout(() => this.wake(), 6e4 - Date.now() % 6e4 + 40); } };
 
 // =============================================================================
-// §4 DRAWING  -  metres in, a drawing out. What you see is where the physics has it
-// =============================================================================
-const DRAW = { cv: $('side'), F: null, W: 0, H: 0, forces: false,
-  size() { const r = this.cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); this.W = r.width; this.H = r.height; const w = Math.round(r.width * d), h = Math.round(r.height * d); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; } this.d = d; this.again(); },
-  again() { if (this.W) this.draw(); },
-  hash: (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); },
-  draw() { const { W, H, F, d } = this, C = THEME.ink, g = this.cv.getContext('2d'), wide = getComputedStyle(this.cv).position === 'absolute', soil = 46, k = Math.min((H - soil - (wide ? 56 : 8)) / 16.4, W / (wide ? 22 : 13)), X0 = W * (wide ? .7 : .5), Y0 = H - soil, D = F ? F.dist : 0, X = (s) => X0 + s * k, Y = (y) => Y0 - y * k; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = 'round';
-    // the horizon: low hills and now and then a windmill, further away and so slower
-    g.fillStyle = C['meadow-far']; g.beginPath(); g.moveTo(0, Y0); for (let x = 0; x <= W + 8; x += 8) { const s = (x - X0) / k + D * .25; g.lineTo(x, Y0 - k * (1.1 + .5 * Math.sin(s * .21) + .3 * Math.sin(s * .083 + 2))); } g.lineTo(W, Y0 + k * .28); g.lineTo(0, Y0 + k * .28); g.fill();
-    for (let n = Math.floor(((0 - X0) / k + D * .25) / 26) - 1; n < ((W - X0) / k + D * .25) / 26 + 1; n++) this.mill(g, X(n * 26 + 9 - D * .25), Y0 - k * .9, k * .5, C);
-    // the ground the feet stand on, and tulips
-    const land = (s) => { if (!F) return 0; const i = clamp(s + 40, 0, 79.99), a = Math.floor(i); return F.land[a] + (F.land[a + 1] - F.land[a]) * (i - a); }, l = (0 - X0) / k - 1, r = (W - X0) / k + 1; g.fillStyle = C.earth; g.fillRect(0, Y0 + k * .25, W, H); g.beginPath(); for (let s = l; s <= r; s += .5) g.lineTo(X(s), Y(land(s))); g.lineTo(X(r), Y0 + k * .5); g.lineTo(X(l), Y0 + k * .5); g.fillStyle = C.meadow; g.fill(); g.fillStyle = C.earth; g.fillRect(0, Y0 + k * .28, W, H);
-    for (let n = Math.floor((l + D) / .34); n < (r + D) / .34; n++) { const bed = Math.floor(n / 26); if (this.hash(bed) < .45) continue; const s = n * .34 - D + this.hash(n) * .12, y = Y(land(s)), t = k * (.36 + this.hash(n + .5) * .12); g.strokeStyle = C.meadow; g.lineWidth = Math.max(1, k * .04); g.beginPath(); g.moveTo(X(s), y); g.lineTo(X(s), y - t); g.stroke(); g.fillStyle = [C.tulip, C.marigold, '#fbfbf6'][bed % 3 < 0 ? bed % 3 + 3 : bed % 3]; g.beginPath(); g.ellipse(X(s), y - t, k * .07, k * .1, 0, 0, 7); g.fill(); }
-    // pegs every five metres
-    g.font = `600 14px Atkinson, sans-serif`; g.textAlign = 'center'; g.fillStyle = C['on-earth-soft']; g.strokeStyle = C['on-earth-soft']; g.lineWidth = 1.5; for (let m = Math.ceil((l + D) / 5) * 5; m < r + D; m += 5) { const x = X(m - D); g.beginPath(); g.moveTo(x, Y0 + k * .28); g.lineTo(x, Y0 + k * .28 + 7); g.stroke(); g.fillText(`${m} m`.replace('-', '\u2212'), x, H - 8); }
-    if (!F) return; const line = (a, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); a.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke(); }, thin = Math.max(1, k * .035);
-    for (const f of F.feet) if (!f.near) this.leg(g, f, k, X, Y, line, C, true);
-    for (const [a, b] of F.stays) line([a, b], C.soft, thin);
-    // the envelope
-    g.save(); g.translate(X(F.hull[0]), Y(F.hull[1])); g.rotate(-F.hull[2]); const a = 5.6 * k, b = 3.9 * k, sh = g.createLinearGradient(0, -b, 0, b); sh.addColorStop(.35, C.hull); sh.addColorStop(1, C['hull-low']); const skin = new Path2D(); skin.ellipse(0, 0, a, b, 0, 0, 7); g.fillStyle = sh; g.fill(skin); g.save(); g.clip(skin); const blue = root.dataset.theme === 'dark' || (THEME.now === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? '#1f449c' : C.delft; g.strokeStyle = g.fillStyle = blue;
-    for (const s of [-1, 1]) { g.lineWidth = k * .16; g.beginPath(); g.ellipse(s * 3.55 * k, 0, .55 * k, 3.1 * k, 0, 0, 7); g.stroke(); g.lineWidth = k * .05; g.beginPath(); g.ellipse(s * 3.2 * k, 0, .62 * k, 3.3 * k, 0, 0, 7); g.stroke(); for (let i = -4; i <= 4; i++) { g.beginPath(); g.ellipse(s * (4.45 - Math.abs(i) * .05) * k, i * .5 * k, .3 * k, .13 * k, s * i * .12, 0, 7); g.fill(); } }
-    g.font = `800 ${.98 * k}px Bricolage, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KLOMPER', 0, -.2 * k); g.restore(); g.lineWidth = Math.max(1.5, k * .06); g.strokeStyle = C.delft; g.stroke(skin); g.restore(); g.textBaseline = 'alphabetic';
-    // the deck, its rail and wheels, and the wizard
-    const wheel = (f, far) => { const x = X(f.hub[0]), y = Y(f.hub[1]), q = f.rope[0]; g.globalAlpha = far ? .4 : 1; g.strokeStyle = C.marigold; g.lineWidth = Math.max(1.5, k * .075); g.beginPath(); g.arc(x, y, .5 * k, 0, 7); g.stroke(); const t = Math.atan2(Y(q[1]) - y, X(q[0]) - x); g.lineWidth = Math.max(1, k * .035); g.beginPath(); for (let i = 0; i < 4; i++) { const u = t + i * Math.PI / 4; g.moveTo(x - Math.cos(u) * .5 * k, y - Math.sin(u) * .5 * k); g.lineTo(x + Math.cos(u) * .5 * k, y + Math.sin(u) * .5 * k); } g.stroke(); g.fillStyle = C.tulip; g.beginPath(); g.arc(X(q[0]), Y(q[1]), Math.max(2, k * .09), 0, 7); g.fill(); g.globalAlpha = 1; };
-    for (const f of F.feet) if (!f.near) wheel(f, true); this.wizard(g, X(F.pilot[0]), Y(F.pilot[1]), k, -F.deck[2], C);
-    g.save(); g.translate(X(0), Y(F.deck[1])); g.rotate(-F.deck[2]); g.fillStyle = C.delft; g.fillRect(-3.6 * k, -.06 * k, 7.2 * k, Math.max(3, .16 * k)); g.strokeStyle = C.delft; g.lineWidth = Math.max(1.5, k * .06); g.beginPath(); g.moveTo(-3.55 * k, -1.08 * k); g.lineTo(3.55 * k, -1.08 * k); for (const s of [-3.55, -1.8, 0, 1.8, 3.55]) { g.moveTo(s * k, -1.08 * k); g.lineTo(s * k, 0); } g.stroke(); g.restore();
-    for (const f of F.feet) if (f.near) { this.leg(g, f, k, X, Y, line, C, false); wheel(f, false); }
-    if (this.forces) this.arrows(g, F, k, X, Y, C, wide); },
-  leg(g, f, k, X, Y, line, C, far) { g.globalAlpha = far ? .45 : 1; line(f.rope, C.ink, this.forces ? clamp(f.pull * .11, 1, 6) : Math.max(1.2, k * .045)); const [cx, cy] = f.at, A = f.axes, P = []; for (let i = 0; i < 8; i++) { const q = [i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]; P.push([X(cx + q[0] * A[0][0] + q[1] * A[1][0] + q[2] * A[2][0]), Y(cy + q[0] * A[0][1] + q[1] * A[1][1] + q[2] * A[2][1])]); }
-    P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = (l) => { const o = []; for (const p of l) { while (o.length > 1 && (o[o.length - 1][0] - o[o.length - 2][0]) * (p[1] - o[o.length - 2][1]) - (o[o.length - 1][1] - o[o.length - 2][1]) * (p[0] - o[o.length - 2][0]) <= 0) o.pop(); o.push(p); } o.pop(); return o; }, hull = [...half(P), ...half(P.slice().reverse())];
-    const can = new Path2D(); hull.forEach((p, i) => i ? can.lineTo(...p) : can.moveTo(...p)); can.closePath(); g.fillStyle = C.hull; g.fill(can); g.save(); g.clip(can); g.fillStyle = C.water; for (let i = 0; i < f.drops.length; i += 2) { g.beginPath(); g.arc(X(f.drops[i]), Y(f.drops[i + 1]), f.drop * k, 0, 7); g.fill(); } g.restore(); g.strokeStyle = C.delft; g.lineWidth = Math.max(1.2, k * .05); g.stroke(can); g.globalAlpha = 1; },
-  wizard(g, x, y, k, t, C) { g.save(); g.translate(x, y); g.rotate(t); g.scale(k, -k); const f = (c, p) => { g.fillStyle = c; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.closePath(); g.fill(); }; f(C.tulip, [[-.36, 0], [.36, 0], [.2, 1.3], [-.18, 1.3]]); g.strokeStyle = C.tulip; g.lineWidth = .15; g.beginPath(); g.moveTo(.05, 1.15); g.lineTo(.42, .95); g.stroke(); g.fillStyle = '#e9b48f'; g.beginPath(); g.arc(.03, 1.45, .17, 0, 7); g.fill(); f('#f4f4f0', [[.02, 1.47], [.21, 1.42], [.2, .92], [.06, 1.1]]); f(C.tulip, [[-.36, 1.52], [.38, 1.56], [.17, 1.66], [-.12, 2.22], [-.16, 1.64]]); g.restore(); },
-  mill(g, x, y, k, C) { if (x < -90 || x > this.W + 90) return; g.save(); g.translate(x, y); g.fillStyle = C.soft; g.globalAlpha = .38; g.beginPath(); g.moveTo(-.9 * k, 0); g.lineTo(.9 * k, 0); g.lineTo(.5 * k, -3 * k); g.lineTo(0, -3.6 * k); g.lineTo(-.5 * k, -3 * k); g.fill(); g.strokeStyle = C.soft; g.lineWidth = k * .12; for (let i = 0; i < 4; i++) { g.save(); g.translate(0, -3 * k); g.rotate(i * Math.PI / 2 + .5); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -2.5 * k); g.stroke(); g.fillRect(0, -2.5 * k, .5 * k, 1.9 * k); g.restore(); } g.restore(); },
-  // a metre and a bit of arrow for every hundred kilograms
-  arrows(g, F, k, X, Y, C, wide) { const u = .0095, tell = []; const go = (x, y, kg, c, text, side = 1) => { const L = kg * u * k, h = Math.min(9, Math.abs(L) * .5), x1 = X(x), y1 = Y(y), y2 = y1 - L, s = Math.sign(L) || 1; if (Math.abs(L) < 3) return; g.strokeStyle = g.fillStyle = c; g.lineWidth = 3.5; g.lineCap = 'butt'; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1, y2 + s * h); g.stroke(); g.beginPath(); g.moveTo(x1, y2); g.lineTo(x1 - h * .75, y2 + s * h); g.lineTo(x1 + h * .75, y2 + s * h); g.fill(); if (text) tell.push([text, x1 + side * 10, (y1 + y2) / 2 + 5, c, side]); };
-    const K = F.kg, r = (v) => `${Math.round(v)} kg`; go(F.hull[0] - 2.1, F.hull[1] - 2.7, K.lift, C.tulip, `lift ${r(K.lift)}`); go(F.hull[0] + 1.5, F.hull[1] - 1.2, -K.skin, C.tulip, `skin ${r(K.skin)}`); go(1.25, F.deck[1], -(K.deck), C.tulip, `deck ${r(K.deck)}`); go(F.pilot[0] - .55, F.deck[1], -K.pilot, C.tulip, `wizard ${r(K.pilot)}`, -1); for (const f of F.feet) if (f.load > 1.5) go(f.at[0], f.at[1] - .24, f.load * 2.4, C.tulip, '');
-    g.font = '700 15px Atkinson, sans-serif'; g.lineJoin = 'round'; for (const [t, x, y, , s] of tell) { g.textAlign = s > 0 ? 'left' : 'right'; g.strokeStyle = C.card; g.lineWidth = 5; g.strokeText(t, x, y); g.fillStyle = C.ink; g.fillText(t, x, y); } },
-};
-
-// =============================================================================
-// §5 RUNNING IT  -  it runs only while somebody can see it, thirty pictures a second at most
-// =============================================================================
-const MINUS = (v, n) => v.toFixed(n).replace('-', '\u2212').replace(/^\u2212(0\.0+)$/, '$1');
-const RUN = { set: { pace: 8, helium: 100, rope: 4.3 }, on: !matchMedia('(prefers-reduced-motion: reduce)').matches, seen: new Set(), waiting: true, dead: false, last: 0, told: 0,
-  unit: { pace: (v) => `${v} turns a minute`, helium: (v) => `${v}%`, rope: (v) => `${v.toFixed(1)} m` },
-  boot() { for (const k in this.set) { const s = $(`s-${k}`), put = () => { this.set[k] = +s.value; const t = this.unit[k](+s.value); $(`o-${k}`).textContent = t; s.setAttribute('aria-valuetext', t); this.w?.postMessage({ set: this.set }); this.changed = performance.now(); }; s.addEventListener('input', put); put(); }
-    $('play').addEventListener('click', () => { this.on = !this.on; this.button(); this.say(); this.wake(); }); $('forces').addEventListener('change', (e) => { DRAW.forces = e.target.checked; DRAW.again(); }); this.button();
-    const eye = new IntersectionObserver((l) => { for (const e of l) this.seen[e.isIntersecting ? 'add' : 'delete'](e.target); this.wake(); }); for (const e of [$('hero'), $('klomper')]) eye.observe(e); document.addEventListener('visibilitychange', () => this.wake());
-    try { this.w = new Worker('assets/js/klomper-worker.js', { type: 'module' }); this.w.onmessage = ({ data }) => { DRAW.F = data; this.waiting = false; DRAW.again(); LOADS.show(data.kg); CHART.here(data); this.say(); }; this.w.onerror = () => this.fail(); this.w.postMessage({ set: this.set, start: true }); } catch { this.fail(); } },
-  fail() { this.dead = true; this.on = false; $('now').textContent = 'This browser can\u2019t run the physics here. The 3D version may still work.'; $('play').disabled = true; },
-  button() { const b = $('play'); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${this.on ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5l11 7-11 7z'}"/></svg>`; b.setAttribute('aria-label', this.on ? 'Pause the walk' : 'Let it walk'); },
-  say() { const F = DRAW.F, t = performance.now(); if (!F || this.dead || (this.on && t - this.told < 400)) return; this.told = t; const v = F.speed; $('now').textContent = !this.on ? 'Standing still in time' : F.slow ? 'Your device needs longer for this, so the clock runs slower' : v === null || t - this.changed < 3500 ? 'Finding its feet' : v > .05 ? `Forwards, ${MINUS(v, 2)} m/s` : v < -.05 ? `Backwards, ${MINUS(-v, 2)} m/s` : 'Getting nowhere'; },
-  awake() { return this.on && !this.dead && this.seen.size > 0 && !document.hidden; },
-  wake() { if (this.awake() && !this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); } },
-  tick(t) { this.raf = 0; if (!this.awake()) return; if (!this.waiting && t - this.last >= 31) { this.w.postMessage({ dt: (t - this.last) / 1000 }); this.waiting = true; this.last = t; } this.raf = requestAnimationFrame((q) => this.tick(q)); },
-};
-
-// =============================================================================
-// §6 LOADS  -  each bar starts where the one above it stops
-// =============================================================================
-const LOADS = { from: -180, to: 460, rows: [['lift', 'The helium lifts'], ['skin', 'The balloon’s skin'], ['deck', 'The deck and its wheels'], ['pilot', 'The wizard'], ['ropes', 'The ropes'], ['air', 'The feet, held up by what is left'], ['ground', 'The feet, standing on the meadow']], bars: {},
-  boot() { const box = $('loads'); box.style.setProperty('--zero', `${(0 - this.from) / (this.to - this.from) * 100}%`); for (const [k, name] of this.rows) { const d = el('div'), b = el('b', '', '\u2013'), bar = el('span', 'bar'), i = el('i', k === 'lift' ? 'up' : k === 'ground' ? 'down' : ''); bar.append(i); d.append(el('span', '', name), b, bar); box.append(d); this.bars[k] = [b, i]; } },
-  show(K) { const t = performance.now(); if (t - (this.t || -1e9) < 180) return; this.t = t; let at = K.lift; const put = (k, a, b, v) => { const [n, i] = this.bars[k], P = (x) => (clamp(x, this.from, this.to) - this.from) / (this.to - this.from) * 100; n.textContent = `${Math.round(v)} kg`; i.style.left = `${P(a)}%`; i.style.width = `${P(b) - P(a)}%`; }; put('lift', 0, at, at); for (const k of ['skin', 'deck', 'pilot', 'ropes']) { put(k, at - K[k], at, K[k]); at -= K[k]; } const air = clamp(at, 0, K.feet); put('air', 0, air, air); put('ground', -(K.feet - air), 0, K.feet - air); } };
-
-// =============================================================================
-// §7 CHART  -  numbers from docs/PHYSICS.md of the Klomper: 40 seconds each, helium 100%, speeds in m/s
-// =============================================================================
-const CHART = { paces: [6, 8, 10, 12, 14], walks: { 2.5: [.14, .28, .49, .59, -.16], 3.5: [.06, .34, .54, -.13, -.71], 4.3: [.15, .38, .33, -.41, -.61], 6: [.22, .31, -.34, -.46, -.61] }, dots: [],
-  swing: (rope) => 2 * Math.PI * Math.sqrt((rope + .302) / 9.81), W: 640, X: (v) => 52 + (v - .8) / 2.3 * (CHART.W - 70), Y: (v) => 200 - v / .8 * 175,
-  boot() { const s = $('chart'), { X, Y } = this, w = s.getBoundingClientRect().width < 520 ? 360 : 640; if (w === this.W && this.ring) return; this.W = w; this.dots = []; s.replaceChildren(); s.setAttribute('viewBox', `0 0 ${w} 430`);      // narrow screens get a narrower drawing, so its letters stay readable
-    s.append(SVG('rect', { x: X(1.28), y: Y(.8), width: X(1.39) - X(1.28), height: Y(-.8) - Y(.8), fill: 'var(--earth-line)', opacity: .55 }));
-    for (const v of [-.6, -.3, 0, .3, .6]) { s.append(SVG('line', { x1: X(.8), x2: X(3.1), y1: Y(v), y2: Y(v), stroke: 'var(--earth-line)', 'stroke-width': v ? 1 : 2.5 }), SVG('text', { x: 42, y: Y(v) + 5, 'text-anchor': 'end' }, MINUS(v, 1).replace(/^0\.0$/, '0'))); } for (const v of [1, 1.5, 2, 2.5, 3]) s.append(SVG('text', { x: X(v), y: Y(-.8) + 22, 'text-anchor': 'middle' }, String(v)));
-    s.append(SVG('text', { x: X(3.1), y: Y(.8) + 4, 'text-anchor': 'end', class: 'strong' }, 'forwards, metres a second'), SVG('text', { x: X(3.1), y: Y(-.8) - 8, 'text-anchor': 'end', class: 'strong' }, 'backwards'), SVG('text', { x: X(1.95), y: Y(-.8) + 46, 'text-anchor': 'middle', class: 'strong' }, 'swings of a foot in one turn of the wheel'));
-    for (const rope in this.walks) this.walks[rope].forEach((v, i) => { const pace = this.paces[i], x = 60 / pace / this.swing(+rope), c = SVG('circle', { cx: X(x), cy: Y(v), r: 6.5, fill: 'var(--pale)', stroke: 'var(--earth)', 'stroke-width': 2 }); s.append(c); this.dots.push({ c, x: X(x), y: Y(v), text: `Ropes of ${(+rope).toFixed(1)} m at ${pace} turns a minute: ${Math.abs(v).toFixed(2)} m/s ${v < 0 ? 'backwards' : 'forwards'}, ${x.toFixed(2)} swings in a turn.` }); });
-    this.ring = SVG('circle', { r: 13, fill: 'none', stroke: 'var(--marigold)', 'stroke-width': 4.5, visibility: 'hidden' }); s.append(this.ring); const rest = 'Point at a dot, or tap one, to see which walk it was.'; $('tip').textContent = rest;
-    const pick = (e) => { const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * CHART.W, y = (e.clientY - r.top) / r.height * 430; let b = null, d = 40; for (const p of this.dots) { const q = Math.hypot(p.x - x, p.y - y); if (q < d) { d = q; b = p; } } for (const p of this.dots) { p.c.setAttribute('r', p === b ? 9.5 : 6.5); p.c.setAttribute('fill', p === b ? 'var(--on-earth)' : 'var(--pale)'); } $('tip').textContent = b ? b.text : rest; }; s.onpointermove = s.onclick = pick;
-    const t = el('table'), h = el('tr'); h.append(el('th', '', 'Ropes'), ...this.paces.map((p) => el('th', '', `${p} turns`))); t.append(h); for (const rope of Object.keys(this.walks).sort((a, b) => a - b)) { const r = el('tr'); r.append(el('th', '', `${(+rope).toFixed(1)} m`), ...this.walks[rope].map((v) => el('td', '', MINUS(v, 2)))); t.append(r); } $('table').replaceChildren(t); },
-  here(F) { if (F.speed === null) return; const x = clamp(F.swings, .8, 3.1); this.at = this.at ? [this.at[0] + (x - this.at[0]) * .12, this.at[1] + (clamp(F.speed, -.8, .8) - this.at[1]) * .12] : [x, F.speed]; this.ring.setAttribute('cx', this.X(this.at[0])); this.ring.setAttribute('cy', this.Y(this.at[1])); this.ring.setAttribute('visibility', 'visible'); } };
-
-// =============================================================================
-// §8 WEAVE  -  the mark in units of a loop's radius r. Loops round (±√2, 0), straight lines between them, a circle of radius √2.
+// §4 WEAVE  -  the mark in units of a loop's radius r. Loops round (±√2, 0), straight lines between them, a circle of radius √2.
 //   Height: the circle follows sin 2φ, the infinity a cosine whose phase is stretched so its tops and bottoms fall on the crossings.
 //   Strands r/4 thick (radius) and r/4 high: they just touch. From "The Woven Infinity", a paper by Timeless Prototype, December 2026
 // =============================================================================
@@ -367,8 +291,8 @@ const WEAVE = { step: 0, now: { loops: 0, lines: 0, circle: 0, h: 0, t: .045, ti
     g.uniform1f(u.h, n.h); g.uniform1f(u.t, n.t); g.uniform2f(u.view, -n.tilt * Math.PI / 180, n.yaw * Math.PI / 180); g.uniform3f(u.grown, big(n.loops), big(n.lines), big(n.circle)); g.uniform3fv(u.one, rgb('#3f6fd8')); g.uniform3fv(u.two, rgb('#f0ae1c')); g.drawElements(g.TRIANGLES, this.n, g.UNSIGNED_SHORT, 0); },
 };
 
-LOADS.boot(); CHART.boot(); WEAVE.boot(); new ResizeObserver(() => CHART.boot()).observe($('chart')); THEME.show(); $('theme').addEventListener('click', () => { THEME.now = THEME.at[(THEME.at.indexOf(THEME.now) + 1) % 3]; STORE.set('theme', THEME.now === 'auto' ? null : THEME.now); THEME.show(); }); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => THEME.show());
-new ResizeObserver(() => DRAW.size()).observe(DRAW.cv); document.fonts.load('800 20px Bricolage', 'KLOMPER').then(() => DRAW.again(), () => {}); RUN.boot();
+WEAVE.boot(); THEME.boot(() => MEADOW.draw()); MEADOW.boot(); document.fonts.load('800 20px Bricolage', 'KLOMPER').then(() => MEADOW.draw(), () => {});
+addEventListener('load', () => setTimeout(() => { BOOKS.load(() => MEADOW.draw()); RUN.start(); }, 1200));      // the places next door, once the page itself is there
 </script>
 </body>
 </html>
